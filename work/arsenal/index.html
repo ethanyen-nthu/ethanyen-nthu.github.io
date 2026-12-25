@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handy Arsenal: a 3D game in 30 hours | Ethan Yen</title>
+<meta name="description" content="How three people built a 3D browser game in 30 hours, what Ethan Yen made, and the bug that kept the hero spinning.">
+<meta name="theme-color" content="#052e34">
+<link rel="canonical" href="https://ethanyen-nthu.github.io/work/arsenal/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Handy Arsenal: a 3D game in 30 hours">
+<meta property="og:description" content="How three people built a 3D browser game in 30 hours, what Ethan Yen made, and the bug that kept the hero spinning.">
+<meta property="og:url" content="https://ethanyen-nthu.github.io/work/arsenal/">
+<meta property="og:image" content="https://ethanyen-nthu.github.io/img/share-4.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/touch.png">
+<link rel="preload" href="/familjen.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/dela.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=7">
+</head>
+<body class="case" id="top">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="bar">
+  <div class="wrap top">
+    <a class="name" href="/">Ethan Yen</a>
+    <nav aria-label="Main">
+      <a href="/#work">Work</a>
+      <a href="/#experience">Experience</a>
+      <a href="/#education">Education</a>
+      <a href="/#story">Story</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="solid amber case-top"><div class="wrap">
+  <h1 class="mega" style="--n:10.9;--m:6">Handy Arsenal</h1>
+  <p class="wide">A browser game where whatever you draw becomes your weapon. It won first place at a 2026 hackathon at National Taiwan Normal University.</p>
+  <p class="go"><a class="button solidb" href="https://arsenal.looptw.com">Play the game</a> <a class="button line" href="https://github.com/Harry1667/haquaso-game">Read the code</a></p>
+  <img src="/img/arsenal.avif" width="1200" height="750" alt="Handy Arsenal gameplay: a red-haired hero carrying a large hammer beside a glowing brick forge in an autumn forest." fetchpriority="high">
+  <dl class="facts"><div><dt>When</dt><dd>December 2026, 30 hours</dd></div><div><dt>My part</dt><dd>The world: scenery, hero and camera. Later the monsters’ looks and the forging scene.</dd></div><div><dt>Team</dt><dd>Three people. A teammate led it and built the forging and the server; another built the fighting.</dd></div><div><dt>Built with</dt><dd>JavaScript, three.js and AI coding tools</dd></div></dl>
+</div></div>
+<div class="solid"><div class="wrap"><section class="part"><h2>How three of us worked at once</h2><div><p>Our captain split the game into three parts: the world, the fighting and the forging. One page described exactly how the parts talk to each other, and only he could change it. Each of us could then tear up our own part without breaking anyone else’s.</p><p><a href="https://github.com/Harry1667/haquaso-game/blob/main/docs/CONTRACT.md">Read that page (in Chinese)</a></p></div></section><section class="part"><h2>What I made</h2><div><p>A mountain with four levels and a boss at the top, with cliffs, ruins, a bridge and a sky around it. The hero’s armor and the way he runs, swings and breathes. His cape is a small cloth simulation: it swings when he turns, and his arms and legs push it out of the way.</p></div></section></div></div>
+<div class="solid amber moment"><div class="wrap"><h2>The hero wouldn’t stop spinning</h2>
+<p class="wide">I added a lean and a sway on top of his running animation. The animation doesn’t reset every bone, so each frame’s turn was added to the last one, and he went round and round.</p>
+<pre tabindex="0" role="region" aria-label="The fix, in JavaScript"><code>joints.forEach((joint, i) =&gt; joint.quaternion.copy(clean[i]));
+update(dt);
+joints.forEach((joint, i) =&gt; clean[i].copy(joint.quaternion));</code></pre>
+<p class="cap">The fix puts each bone back to its clean position before the animation moves it again. <a href="https://github.com/Harry1667/haquaso-game/commit/c646f64">See the change</a></p></div></div>
+<div class="solid"><div class="wrap"><section class="part"><h2>Another one</h2><div><p>The ghosts’ glowing ornaments kept shrinking to a dot and drifting off. Every ornament was meant to be a copy of one gem, but the function I used hands back the original when there’s nothing to convert. So each ghost squeezed the same gem a bit more. The fix was to copy it first.</p><p><a href="https://github.com/Harry1667/haquaso-game/commit/413d5d5">See the change</a></p></div></section><section class="part"><h2>What isn’t good yet</h2><div><ul><li>It’s a hackathon game. We’ve hardly touched it since that weekend.</li><li>Forging depends on an outside AI service, so it can’t work offline.</li><li>The game’s text is in Chinese.</li></ul></div></section></div></div>
+</main>
+<footer>
+<a class="nextup sea" href="/work/ecoatlas/"><span class="wrap"><span>Next project</span> <span class="mega" style="--n:12.5;--m:6.9">Taiwan EcoAtlas</span></span></a>
+<div class="solid deep contact last"><div class="wrap">
+  <p class="wide">Questions about any of this? I’m happy to walk you through it.</p>
+  <p class="email"><a href="mailto:ethanyen@gapp.nthu.edu.tw">ethanyen@<wbr>gapp.nthu.edu.tw</a></p>
+  <p class="contact-row"><a href="/#work">All my work</a> <a href="/Ethan_Yen_Resume.pdf" download>Download résumé (PDF)</a> <a href="https://github.com/ethanyen-nthu">GitHub: ethanyen-nthu</a></p>
+</div></div>
+</footer>
+</body>
+</html>

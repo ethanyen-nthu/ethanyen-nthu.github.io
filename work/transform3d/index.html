@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transform3D: designing the side you can’t see | Ethan Yen</title>
+<meta name="description" content="How Transform3D turns a flat picture into a game-ready 3D model, and where the AI model it builds on is still better.">
+<meta name="theme-color" content="#052e34">
+<link rel="canonical" href="https://ethanyen-nthu.github.io/work/transform3d/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Transform3D: designing the side you can’t see">
+<meta property="og:description" content="How Transform3D turns a flat picture into a game-ready 3D model, and where the AI model it builds on is still better.">
+<meta property="og:url" content="https://ethanyen-nthu.github.io/work/transform3d/">
+<meta property="og:image" content="https://ethanyen-nthu.github.io/img/share-4.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/touch.png">
+<link rel="preload" href="/familjen.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/dela.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=7">
+</head>
+<body class="case" id="top">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="bar">
+  <div class="wrap top">
+    <a class="name" href="/">Ethan Yen</a>
+    <nav aria-label="Main">
+      <a href="/#work">Work</a>
+      <a href="/#experience">Experience</a>
+      <a href="/#education">Education</a>
+      <a href="/#story">Story</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="solid black case-top"><div class="wrap">
+  <h1 class="mega" style="--n:10.5;--m:10.5">Transform3D</h1>
+  <p class="wide">One flat picture in, one 3D model out, on your own computer.</p>
+  <p class="go"><a class="button solidb" href="https://github.com/ethanyen-nthu/Transform3D">Read the code</a></p>
+  <img src="/img/t3d-compare.avif" width="1800" height="555" alt="The same cup three ways: the flat input picture, the gray and blurry model Stable Fast 3D makes by itself, and Transform3D’s sharper, full-color model." fetchpriority="high">
+  <dl class="facts"><div><dt>When</dt><dd>December 2026</dd></div><div><dt>My part</dt><dd>It’s my project, made for the same hackathon as Handy Arsenal.</dd></div><div><dt>Built with</dt><dd>Python, Stable Fast 3D and AI coding tools</dd></div><div><dt>Price</dt><dd>Free and open source, MIT license</dd></div></dl>
+</div></div>
+<div class="solid"><div class="wrap"><section class="part"><h2>The problem</h2><div><p>Stable Fast 3D is an AI model that guesses a 3D shape from one picture. For game weapons its guess often comes out puffy, shiny and blurry.</p></div></section><section class="part"><h2>What my tool adds</h2><div><ol><li>It works out what the item is: a sword, a hammer, a shield, or something new.</li><li>It sets a thickness that suits it. A blade gets an edge, a handle gets rounded.</li><li>It paints your original picture back on, so the detail stays sharp.</li><li>It designs the sides and adds a cartoon outline.</li></ol></div></section></div></div>
+<div class="solid black moment"><div class="wrap"><h2>A picture says nothing about its sides</h2>
+<img loading="lazy" src="/img/t3d-sides.avif" width="1500" height="1146" alt="A dagger and a hammer before and after. Before, their sides are smeared and shapeless. After, the hammer has clean, framed panels and the dagger’s gems carry around its edge.">
+<p class="cap">The tool traces the item’s outline, unrolls it into a long band and draws that band at true scale. Straight edges stay straight, and gems carry on around the corner. <a href="https://github.com/ethanyen-nthu/Transform3D/blob/main/docs/HOW_IT_WORKS.md">How it works, step by step</a></p></div></div>
+<div class="solid"><div class="wrap"><section class="part"><h2>Where the original is better</h2><div><p>Stable Fast 3D makes a material that reacts to light, and it guesses the back of the item. Mine has flat color and copies the front onto the back. If you want the original shape, one word after the picture keeps it.</p></div></section><section class="part"><h2>What isn’t good yet</h2><div><ul><li>Round things are hardest. The cup’s side still shows stretched swirls.</li><li>There’s no skeleton or animation, so it suits items, not characters.</li><li>The automatic test checks that a valid model comes out. It can’t tell whether it looks good. I check that by eye.</li></ul></div></section></div></div>
+</main>
+<footer>
+<a class="nextup plum" href="/work/lyricbar/"><span class="wrap"><span>Next project</span> <span class="mega" style="--n:6.6;--m:6.6">LyricBar</span></span></a>
+<div class="solid deep contact last"><div class="wrap">
+  <p class="wide">Questions about any of this? I’m happy to walk you through it.</p>
+  <p class="email"><a href="mailto:ethanyen@gapp.nthu.edu.tw">ethanyen@<wbr>gapp.nthu.edu.tw</a></p>
+  <p class="contact-row"><a href="/#work">All my work</a> <a href="/Ethan_Yen_Resume.pdf" download>Download résumé (PDF)</a> <a href="https://github.com/ethanyen-nthu">GitHub: ethanyen-nthu</a></p>
+</div></div>
+</footer>
+</body>
+</html>

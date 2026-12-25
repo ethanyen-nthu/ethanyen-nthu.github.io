@@ -5,6 +5,7 @@ My personal website: https://ethanyen-nthu.github.io
 Plain HTML, CSS and a little JavaScript. The words and layout need no build step.
 
 - Change words in `index.html`, colors and layout in `style.css`.
+- The case studies in `work/` are written by `src/pages.py`. Change the words there, then run `python3 src/pages.py`.
 - Pictures are in `img/`, 3D models in `models/`.
 - `site.js` runs the scroll scenes: the cut, the sing-along line, the hammer, the map zoom and the picture that turns into a model.
 - `src/globe.js`, `src/cup.js` and `src/spin.js` are the globe and 3D parts. Rebuild with `cd src && npm install && npm run build`.
