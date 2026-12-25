@@ -41,6 +41,36 @@
   });
   if (still) btn.textContent = 'Play the words'; else start();
 
+  // Underline the section you are in.
+  var links = [].slice.call(document.querySelectorAll('.top nav a'));
+  var areas = [['#work', '.band', '.more'], ['#experience'], ['#education'], ['#story'], ['#contact']].map(function (l) {
+    return [].slice.call(document.querySelectorAll(l.join()));
+  });
+  var waiting = false;
+  function mark() {
+    waiting = false;
+    var now = -1;
+    var y = innerHeight * 0.4;
+    areas.forEach(function (els, i) {
+      if (els.some(function (el) { var r = el.getBoundingClientRect(); return r.top < y && r.bottom > y; })) now = i;
+    });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) now = links.length - 1;
+    links.forEach(function (a, i) { if (i === now) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  }
+  addEventListener('scroll', function () { if (!waiting) { waiting = true; requestAnimationFrame(mark); } }, { passive: true });
+  mark();
+
+  // The globe and the 3D models load only when you get near them.
+  function near(id, file) {
+    var el = document.getElementById(id);
+    new IntersectionObserver(function (e, o) {
+      if (!e[0].isIntersecting) return;
+      o.disconnect();
+      var s = document.createElement('script'); s.src = file; document.body.append(s);
+    }, { rootMargin: '900px' }).observe(el);
+  }
+  if (!(navigator.connection && navigator.connection.saveData)) near('stage', '/js/spin.js');
+
   var copy = document.getElementById('copy'), msg = document.getElementById('copied');
   if (navigator.clipboard) {
     copy.hidden = false;

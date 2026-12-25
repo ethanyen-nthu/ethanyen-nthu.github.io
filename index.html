@@ -18,19 +18,23 @@
 <link rel="stylesheet" href="/style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ethan Yen","alternateName":["顏名宣","Ming-Hsuan Yen"],"url":"https://ethanyen-nthu.github.io/","email":"mailto:ethanyen@gapp.nthu.edu.tw","affiliation":{"@type":"CollegeOrUniversity","name":"National Tsing Hua University"},"sameAs":["https://github.com/ethanyen-nthu"]}</script>
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#work">Skip to my work</a>
 
-<div class="hero">
-  <header class="wrap top">
-    <a class="name" href="/">Ethan Yen</a>
+<header class="bar">
+  <div class="wrap top">
+    <a class="name" href="#top">Ethan Yen</a>
     <nav aria-label="Main">
       <a href="#work">Work</a>
-      <a href="#story">Story</a>
       <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#story">Story</a>
       <a href="#contact">Contact</a>
     </nav>
-  </header>
+  </div>
+</header>
+
+<div class="hero">
   <section class="intro-wrap" aria-label="Introduction">
   <div class="wrap intro" id="intro">
     <h1 class="line">I’m Ethan Yen <span lang="zh-Hant">顏名宣</span>.</h1>
@@ -49,10 +53,10 @@
 
 <main>
 <section id="work" class="wrap" aria-labelledby="work-h">
-  <h2 id="work-h">Things I’ve made and worked on</h2>
+  <h2 id="work-h">Start with these four</h2>
 
   <article class="lead" id="lyricbar">
-    <img src="/img/lyricbar.avif" width="1280" height="720" alt="LyricBar in full screen: an album cover on the left and large lyrics on the right, with the words being sung lit up in white.">
+    <img class="grow" src="/img/lyricbar.avif" width="1280" height="720" alt="LyricBar in full screen: an album cover on the left and large lyrics on the right, with the words being sung lit up in white.">
     <div class="lead-text">
       <div>
         <h3>LyricBar</h3>
@@ -66,8 +70,8 @@
     </div>
   </article>
 
-  <article class="split">
-    <img loading="lazy" src="/img/arsenal.avif" width="1200" height="750" alt="Handy Arsenal gameplay: a red-haired hero carrying a large hammer beside a glowing brick forge in an autumn forest.">
+  <article class="split" id="arsenal">
+    <img class="wipe" loading="lazy" src="/img/arsenal.avif" width="1200" height="750" alt="Handy Arsenal gameplay: a red-haired hero carrying a large hammer beside a glowing brick forge in an autumn forest.">
     <div>
       <h3>Handy Arsenal <span lang="zh-Hant">隨手神兵</span></h3>
       <p class="kind">Browser game, 2026</p>
@@ -78,7 +82,7 @@
   </article>
 
   <article class="split flip">
-    <img loading="lazy" src="/img/ecoatlas.avif" width="1200" height="750" alt="Taiwan EcoAtlas home page: the headline “What the open data says about Taiwan’s environment, and what it leaves out” beside a map of Taiwan covered in weather and air stations.">
+    <img class="wipe from-right" loading="lazy" src="/img/ecoatlas.avif" width="1200" height="750" alt="Taiwan EcoAtlas home page: the headline “What the open data says about Taiwan’s environment, and what it leaves out” beside a map of Taiwan covered in weather and air stations.">
     <div>
       <h3>Taiwan EcoAtlas</h3>
       <p class="kind">Interactive map, 2026</p>
@@ -91,7 +95,20 @@
 
 <section class="band" aria-labelledby="t3d-h">
   <div class="wrap">
-    <img loading="lazy" src="/img/transform3d.avif" width="1600" height="406" alt="Six 3D models made from flat pictures: a dagger and an ornate cup, each from the front and at an angle, then a scythe and a spear.">
+    <div class="stage" id="stage">
+      <img loading="lazy" src="/img/transform3d.avif" width="1600" height="406" alt="Six 3D models made from flat pictures: a dagger and an ornate cup, each from the front and at an angle, then a scythe and a spear.">
+      <canvas id="spin" aria-hidden="true"></canvas>
+      <div class="controls">
+        <fieldset>
+          <legend class="vh">Pick a model</legend>
+          <label><input type="radio" name="item" value="dagger" checked><span>Dagger</span></label>
+          <label><input type="radio" name="item" value="cup"><span>Cup</span></label>
+          <label><input type="radio" name="item" value="scythe"><span>Scythe</span></label>
+          <label><input type="radio" name="item" value="spear"><span>Spear</span></label>
+        </fieldset>
+        <label class="turn">Turn it <input type="range" id="turn" min="-180" max="180" value="25"></label>
+      </div>
+    </div>
     <div class="lead-text">
       <div>
         <h3 id="t3d-h">Transform3D</h3>
@@ -99,15 +116,83 @@
       </div>
       <div>
         <p>One flat picture goes in and a 3D model you can hold in a game comes out. An existing AI model, Stable Fast 3D, guesses the rough shape. My tool then fixes the thickness, puts the original picture back on the surface and designs the sides.</p>
-        <p>It’s free and runs on your own computer. Round things are still the hardest: look closely and the side of the cup is stretched.</p>
+        <p>I built it for the same hackathon as Handy Arsenal. It’s free, open source and runs on a MacBook. Round things are still the hardest: turn the cup and you’ll see its side is stretched.</p>
         <p class="links"><a href="https://github.com/ethanyen-nthu/Transform3D">See Transform3D on GitHub</a></p>
       </div>
     </div>
   </div>
 </section>
 
+<section id="experience" class="wrap" aria-labelledby="exp-h">
+  <h2 id="exp-h">Where I’ve worked</h2>
+  <ol class="jobs">
+    <li><p class="when">Mar 2024 to now</p><div><h3>M&amp;M Reality Holding</h3><p class="kind">Software engineering intern, Prague (remote)</p><ul><li>Build and maintain the front end of websites and apps for a real-estate business.</li><li>Help with software and data tasks, including how back-end data is organized and statistical analysis.</li></ul></div></li>
+    <li><p class="when">Summer 2025</p><div><h3>MSS Corps</h3><p class="kind">Materials analysis intern, San Jose, California</p><ul><li>Helped examine semiconductors and other materials with scanning electron microscopes (SEM), focused ion beam (FIB) tools and some TEM work.</li><li>Supported ion beam milling and sample inspection in Auto Slice &amp; View 5, 40 hours a week for eight weeks.</li></ul></div></li>
+    <li><p class="when">Jan to Jun 2024</p><div><h3>National Tsing Hua University</h3><p class="kind">Research assistant, Chemical Engineering, with Prof. Sinn-Wen Chen</p><ul><li>Analyzed data for a study of how bismuth, indium and selenium combine (the Bi-In-Se phase diagram).</li><li>Organized and interpreted technical information for the project.</li></ul></div></li>
+  </ol>
+</section>
+
+<section class="wrap strengths" aria-labelledby="str-h">
+  <h2 id="str-h">What I’m good at</h2>
+  <dl>
+    <div><dt>Getting things into people’s hands</dt><dd>Most of what’s on this page can be opened right now. I’d rather release early, hear what’s broken and fix it.</dd></div>
+    <div><dt>Working against the clock</dt><dd>A complete 3D game in 30 hours, and a working company website during a week-long business competition. Both teams came first.</dd></div>
+    <div><dt>Crossing between code and lab</dt><dd>I’ve written front ends, and I’ve also helped mill chip samples with an ion beam and study how materials mix.</dd></div>
+    <div><dt>Talking to almost anyone</dt><dd>Fluent English and Mandarin, conversational Czech, and years of joining groups that already knew each other.</dd></div>
+  </dl>
+  <div class="tools">
+    <p><strong>Code</strong> Python, C++, Java, JavaScript, Swift, MATLAB, HTML and CSS, React Native</p>
+    <p><strong>Tools</strong> GitHub, Visual Studio Code, Xcode, Claude Code, Codex</p>
+    <p><strong>Lab</strong> SEM and FIB, TEM support, Auto Slice &amp; View 5</p>
+    <p><strong>Networks</strong> Wi-Fi access points, VLANs, radio planning, diagnostics, UniFi, NetSpot, Wireshark</p>
+    <p><strong>Languages</strong> English and Mandarin (fluent), Czech (conversational)</p>
+    <p><strong>With people</strong> Technical presentations, research and data summaries, running events</p>
+    <p><strong>With AI</strong> I build with Claude Code and Codex. I decide what to make, test it and keep pushing until it works.</p>
+  </div>
+</section>
+
+<section id="education" class="wrap edu" aria-labelledby="edu-h">
+  <h2 id="edu-h">Education</h2>
+  <div class="schools">
+    <article>
+      <h3>National Tsing Hua University</h3>
+      <p class="kind">B.S. in Electrical Engineering and Computer Science, Hsinchu</p>
+      <p class="when">Sep 2026 to Jun 2030 (expected)</p>
+      <p>First-year courses: Introduction to Programming (C++), Discrete Mathematics, Calculus I, General Physics B and Physics Laboratory I.</p>
+    </article>
+    <article>
+      <h3>Santa Clara High School</h3>
+      <p class="kind">High school diploma, Santa Clara, California</p>
+      <p class="when">Graduated Jun 2026</p>
+      <p>GPA 3.91 out of 4.00, or 4.34 weighted. Principal’s List.</p>
+      <table>
+        <caption>AP exam scores, out of 5</caption>
+        <tbody>
+          <tr><th scope="row">Chemistry</th><td>5</td></tr>
+          <tr><th scope="row">Physics 1</th><td>5</td></tr>
+          <tr><th scope="row">Computer Science Principles</th><td>5</td></tr>
+          <tr><th scope="row">World History</th><td>5</td></tr>
+          <tr><th scope="row">Calculus AB</th><td>5</td></tr>
+          <tr><th scope="row">Calculus BC</th><td>4</td></tr>
+        </tbody>
+      </table>
+    </article>
+  </div>
+</section>
+
+<section class="wrap lead-sec" aria-labelledby="led-h">
+  <h2 id="led-h">Leading and winning</h2>
+  <ol class="jobs">
+    <li><p class="when">2026</p><div><h3>First place, National Taiwan Normal University hackathon</h3><p>A team of three with 30 hours to build a complete 3D game. That game is <a href="#arsenal">Handy Arsenal</a>.</p></div></li>
+    <li><p class="when">Mar 2025</p><div><h3>Gold medal, Enterprise Leadership Conference</h3><p class="kind">Team Chief Technology Officer, Silicon Valley West</p><p>Built the working website for our six-student company, and helped shape the business and pitch it in a mock venture-capital round against nine other teams.</p></div></li>
+    <li><p class="when">2025</p><div><h3>Oxford Saïd Global Climate Change Challenge</h3><p class="kind">Leader of a four-student team</p><p>Put the team together and led our entry.</p></div></li>
+    <li><p class="when">Oct 2024 to now</p><div><h3>Junior NATEA</h3><p class="kind">Co-founder and vice-president, Bay Area</p><p>A community for young Taiwanese engineers. I help run its events, money and communication, and co-hosted the 2025 Kaohsiung Model United Nations (KAIMUN).</p></div></li>
+  </ol>
+  <p class="also"><strong>Also:</strong> President’s Volunteer Service Award (Silver) and a Cisco Networking Academy certificate.</p>
+</section>
+
 <section class="wrap more" aria-labelledby="more-h">
-  <h2 id="more-h" class="small">More to try</h2>
+  <h2 id="more-h">More projects</h2>
   <div class="trio">
     <article>
       <img loading="lazy" src="/img/walk.avif" width="1200" height="750" alt="Dark 3D map of Taipei with its train lines drawn in color and numbered markers on the stations.">
@@ -156,48 +241,18 @@
   <div class="wrap">
     <h2 id="story-h">I’ve been the new kid a lot</h2>
     <p class="wide">Taiwanese, American, British and international school systems, and three high schools on three continents. I got used to starting from zero, asking questions and catching up.</p>
-    <ol class="places">
-      <li><span class="place">Taichung</span><span class="when">until 2018</span><span class="what">Where I started, in Taiwan.</span></li>
-      <li><span class="place">Tampa</span><span class="when">2019</span><span class="what">Half a year of American elementary school.</span></li>
-      <li><span class="place">Prague</span><span class="when">2019 to 2023</span><span class="what">Two international schools, and enough Czech to hold a conversation.</span></li>
-      <li><span class="place">Hsinchu</span><span class="when">2023 to 2024</span><span class="what">A bilingual school in the science park, and my first research job.</span></li>
-      <li><span class="place">Santa Clara</span><span class="when">2024 to 2026</span><span class="what">High school diploma, and a summer with electron microscopes.</span></li>
-      <li><span class="place">Hsinchu</span><span class="when">now</span><span class="what">Back in Taiwan for Electrical Engineering and Computer Science at National Tsing Hua University, class of 2030.</span></li>
-    </ol>
+    <div class="trip">
+      <div class="globe-box"><canvas id="globe" aria-hidden="true"></canvas></div>
+      <ol class="places" id="places">
+        <li data-lon="120.68" data-lat="24.15"><span class="place">Taichung</span><span class="when">until 2018</span><span class="what">Where I started, in Taiwan.</span></li>
+        <li data-lon="-82.46" data-lat="27.95"><span class="place">Tampa</span><span class="when">2019</span><span class="what">Half a year of American elementary school.</span></li>
+        <li data-lon="14.42" data-lat="50.09"><span class="place">Prague</span><span class="when">2019 to 2023</span><span class="what">Two international schools, and enough Czech to hold a conversation.</span></li>
+        <li data-lon="120.97" data-lat="24.8"><span class="place">Hsinchu</span><span class="when">2023 to 2024</span><span class="what">A bilingual school in the science park, and my first research job.</span></li>
+        <li data-lon="-121.96" data-lat="37.35"><span class="place">Santa Clara</span><span class="when">2024 to 2026</span><span class="what">High school diploma, and a summer with electron microscopes.</span></li>
+        <li data-lon="120.97" data-lat="24.8"><span class="place">Hsinchu</span><span class="when">now</span><span class="what">Back in Taiwan at National Tsing Hua University, class of 2030.</span></li>
+      </ol>
+    </div>
   </div>
-</section>
-
-<section class="wrap strengths" aria-labelledby="str-h">
-  <h2 id="str-h">What I’m good at</h2>
-  <dl>
-    <div><dt>Getting things into people’s hands</dt><dd>Most of what’s on this page can be opened right now. I’d rather release early, hear what’s broken and fix it.</dd></div>
-    <div><dt>Working against the clock</dt><dd>A complete 3D game in 30 hours, and a working company website during a week-long business competition. Both teams came first.</dd></div>
-    <div><dt>Crossing between code and lab</dt><dd>I’ve written front ends, and I’ve also helped mill chip samples with an ion beam and study how materials mix.</dd></div>
-    <div><dt>Talking to almost anyone</dt><dd>Fluent English and Mandarin, conversational Czech, and years of joining groups that already knew each other.</dd></div>
-  </dl>
-  <div class="tools">
-    <p><strong>Code</strong> Python, C++, Java, JavaScript, Swift, MATLAB, HTML and CSS, React Native</p>
-    <p><strong>Lab</strong> Electron microscopes (SEM, some TEM), focused ion beam, Auto Slice &amp; View</p>
-    <p><strong>Networks</strong> Wi-Fi planning, VLANs, UniFi, NetSpot, Wireshark</p>
-    <p><strong>AI</strong> I build with Claude Code and Codex. I decide what to make, test it and keep pushing until it works.</p>
-  </div>
-</section>
-
-<section id="experience" class="wrap" aria-labelledby="exp-h">
-  <h2 id="exp-h">Experience</h2>
-  <ol class="jobs">
-    <li><p class="when">Mar 2024 to now</p><div><h3>M&amp;M Reality Holding</h3><p class="kind">Software engineering intern, Prague (remote)</p><p>Front-end work on websites and apps for a real-estate company, plus some data organizing and statistics.</p></div></li>
-    <li><p class="when">Summer 2025</p><div><h3>MSS Corps</h3><p class="kind">Materials analysis intern, San Jose</p><p>Eight full-time weeks helping examine semiconductor samples with electron microscopes and focused ion beam tools.</p></div></li>
-    <li><p class="when">Jan to Jun 2024</p><div><h3>National Tsing Hua University</h3><p class="kind">Research assistant, Chemical Engineering, with Prof. Sinn-Wen Chen</p><p>Data analysis for a study of how bismuth, indium and selenium combine (the Bi-In-Se phase diagram).</p></div></li>
-    <li><p class="when">Oct 2024 to now</p><div><h3>Junior NATEA</h3><p class="kind">Co-founder and vice-president, Bay Area</p><p>A community for young Taiwanese engineers. I help run events and finances, and co-hosted the 2025 Kaohsiung Model United Nations.</p></div></li>
-  </ol>
-  <h3 class="awards-h">Awards and certificates</h3>
-  <ul class="awards">
-    <li><strong>First place</strong> National Taiwan Normal University hackathon, 2026</li>
-    <li><strong>Gold medal</strong> Enterprise Leadership Conference, Silicon Valley West, 2025, as team CTO</li>
-    <li><strong>Silver</strong> President’s Volunteer Service Award</li>
-    <li><strong>Certificate</strong> Cisco Networking Academy</li>
-  </ul>
 </section>
 </main>
 
@@ -214,5 +269,6 @@
   </div>
 </footer>
 <script src="/site.js" defer></script>
+<script src="/js/globe.js" defer></script>
 </body>
 </html>
