@@ -1,8 +1,7 @@
 {
  "private": true,
  "scripts": {
-  "build": "esbuild world.js spin.js --bundle --minify --format=esm --splitting --outdir=../js --chunk-names=three",
-  "bake": "node bake.mjs"
+  "build": "node land.mjs && esbuild globe.js --bundle --minify --format=iife --loader:.json=json --outdir=../js && esbuild cup.js spin.js --bundle --minify --format=esm --splitting --outdir=../js --chunk-names=three"
  },
  "dependencies": {
   "@gltf-transform/core": "^4.5.1",
