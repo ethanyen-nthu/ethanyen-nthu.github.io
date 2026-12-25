@@ -72,7 +72,7 @@ function draw() {
   at.forEach((p, n) => { if (n <= i && geoDistance(p, here) < 1.45) dot(p, size / 130); });
   const q = dot(here, size / 62);
   if (t < 0.02 || t > 0.98) {
-    ctx.font = `700 ${Math.max(17, size / 24)}px "Familjen Grotesk", sans-serif`;
+    ctx.font = `${Math.max(16, size / 26)}px "Dela Gothic One", sans-serif`;
     ctx.fillStyle = C.text; ctx.strokeStyle = C.sea; ctx.lineWidth = 6; ctx.textBaseline = 'middle';
     const label = names[t < 0.5 ? i : i + 1], x = q[0] + size / 38;
     ctx.strokeText(label, x, q[1]); ctx.fillText(label, x, q[1]);
