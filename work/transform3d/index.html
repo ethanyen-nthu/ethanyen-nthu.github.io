@@ -11,13 +11,13 @@
 <meta property="og:title" content="Transform3D: designing the side you can’t see">
 <meta property="og:description" content="How Transform3D turns a flat picture into a game-ready 3D model, and where the AI model it builds on is still better.">
 <meta property="og:url" content="https://ethanyen-nthu.github.io/work/transform3d/">
-<meta property="og:image" content="https://ethanyen-nthu.github.io/img/share-4.png">
+<meta property="og:image" content="https://ethanyen-nthu.github.io/img/share-transform3d.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/img/touch.png">
 <link rel="preload" href="/familjen.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/dela.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=7">
+<link rel="stylesheet" href="/style.css?v=8">
 </head>
 <body class="case" id="top">
 <a class="skip" href="#main">Skip to the page</a>
@@ -38,7 +38,7 @@
   <h1 class="mega" style="--n:10.5;--m:10.5">Transform3D</h1>
   <p class="wide">One flat picture in, one 3D model out, on your own computer.</p>
   <p class="go"><a class="button solidb" href="https://github.com/ethanyen-nthu/Transform3D">Read the code</a></p>
-  <img src="/img/t3d-compare.avif" width="1800" height="555" alt="The same cup three ways: the flat input picture, the gray and blurry model Stable Fast 3D makes by itself, and Transform3D’s sharper, full-color model." fetchpriority="high">
+  <img style="view-transition-name:shot-transform3d" src="/img/t3d-compare.avif" width="1800" height="555" alt="The same cup three ways: the flat input picture, the gray and blurry model Stable Fast 3D makes by itself, and Transform3D’s sharper, full-color model." fetchpriority="high">
   <dl class="facts"><div><dt>When</dt><dd>December 2026</dd></div><div><dt>My part</dt><dd>It’s my project, made for the same hackathon as Handy Arsenal.</dd></div><div><dt>Built with</dt><dd>Python, Stable Fast 3D and AI coding tools</dd></div><div><dt>Price</dt><dd>Free and open source, MIT license</dd></div></dl>
 </div></div>
 <div class="solid"><div class="wrap"><section class="part"><h2>The problem</h2><div><p>Stable Fast 3D is an AI model that guesses a 3D shape from one picture. For game weapons its guess often comes out puffy, shiny and blurry.</p></div></section><section class="part"><h2>What my tool adds</h2><div><ol><li>It works out what the item is: a sword, a hammer, a shield, or something new.</li><li>It sets a thickness that suits it. A blade gets an edge, a handle gets rounded.</li><li>It paints your original picture back on, so the detail stays sharp.</li><li>It designs the sides and adds a cartoon outline.</li></ol></div></section></div></div>

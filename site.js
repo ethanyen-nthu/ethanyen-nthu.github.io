@@ -112,7 +112,7 @@
 
   // Underline the section you are in.
   var links = [].slice.call(document.querySelectorAll('.top nav a'));
-  var areas = [['#works', '.proof', '.more'], ['#experience', '.strengths'], ['#education', '.lead-sec'], ['#story'], ['#contact']].map(function (l) {
+  var areas = [['#works', '.more'], ['#experience', '.proof', '.strengths'], ['#education', '.lead-sec'], ['#story'], ['#contact']].map(function (l) {
     return [].slice.call(document.querySelectorAll(l.join()));
   });
   var waiting = false;

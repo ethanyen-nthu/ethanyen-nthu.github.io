@@ -1,6 +1,6 @@
 """Writes the case study pages in /work/. Run from the repository root: python3 src/pages.py"""
 import pathlib
-V = "7"
+V = "8"
 GH = "https://github.com/"
 LB, EA, T3, HA = (GH + r for r in ("ethanyen-nthu/LyricBar", "ethanyen-nthu/taiwan-ecoatlas", "ethanyen-nthu/Transform3D", "Harry1667/haquaso-game"))
 
@@ -93,7 +93,7 @@ HEAD = """<!doctype html>
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="https://ethanyen-nthu.github.io/work/{slug}/">
-<meta property="og:image" content="https://ethanyen-nthu.github.io/img/share-4.png">
+<meta property="og:image" content="https://ethanyen-nthu.github.io/img/share-{slug}.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/img/touch.png">
@@ -126,7 +126,7 @@ for slug, p in P.items():
   <h1 class="mega" style="--n:{p['n']};--m:{p['m']}">{p['name']}</h1>
   <p class="wide">{p['lead']}</p>
   <p class="go">{links}</p>
-  <img src="/img/{src}" width="{w}" height="{h}" alt="{alt}" fetchpriority="high">
+  <img style="view-transition-name:shot-{slug}" src="/img/{src}" width="{w}" height="{h}" alt="{alt}" fetchpriority="high">
   <dl class="facts">{facts}</dl>
 </div></div>
 <div class="solid"><div class="wrap">{p['a']}</div></div>

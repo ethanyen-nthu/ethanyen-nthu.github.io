@@ -11,13 +11,13 @@
 <meta property="og:title" content="LyricBar: how it hears each word">
 <meta property="og:description" content="How LyricBar times each sung word on your Mac, how that was measured, and what still doesn’t work.">
 <meta property="og:url" content="https://ethanyen-nthu.github.io/work/lyricbar/">
-<meta property="og:image" content="https://ethanyen-nthu.github.io/img/share-4.png">
+<meta property="og:image" content="https://ethanyen-nthu.github.io/img/share-lyricbar.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/img/touch.png">
 <link rel="preload" href="/familjen.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/dela.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=7">
+<link rel="stylesheet" href="/style.css?v=8">
 </head>
 <body class="case" id="top">
 <a class="skip" href="#main">Skip to the page</a>
@@ -38,7 +38,7 @@
   <h1 class="mega" style="--n:6.6;--m:6.6">LyricBar</h1>
   <p class="wide">A free Mac app that shows the words of a song as they’re sung.</p>
   <p class="go"><a class="button solidb" href="https://ethanyen-nthu.github.io/LyricBar/">Download LyricBar</a> <a class="button line" href="https://github.com/ethanyen-nthu/LyricBar">Read the code</a></p>
-  <img src="/img/lyricbar.avif" width="1280" height="720" alt="LyricBar in full screen: an album cover on the left and large lyrics on the right, with the words being sung lit up in white." fetchpriority="high">
+  <img style="view-transition-name:shot-lyricbar" src="/img/lyricbar.avif" width="1280" height="720" alt="LyricBar in full screen: an album cover on the left and large lyrics on the right, with the words being sung lit up in white." fetchpriority="high">
   <dl class="facts"><div><dt>When</dt><dd>First version 2 December 2026, still going</dd></div><div><dt>My part</dt><dd>It’s my project. I decide what goes in, test it and release it.</dd></div><div><dt>Built with</dt><dd>Swift, and AI coding tools</dd></div><div><dt>Price</dt><dd>Free and open source, no account</dd></div></dl>
 </div></div>
 <div class="solid"><div class="wrap"><section class="part"><h2>The problem</h2><div><p>Most lyrics on the web are timed line by line, and often a little off. If you only know when a line starts, you have to guess when each word is sung. Fast parts, long notes and pauses all break the guess.</p></div></section><section class="part"><h2>The idea</h2><div><p>The words are already known. Only their times are missing. So LyricBar takes the voice out of the music, listens for the sounds the lyrics say must come next, and works out where each word falls.</p><p>It all runs on your own Mac. It keeps the times, throws the sound away and sends nothing anywhere.</p></div></section></div></div>
