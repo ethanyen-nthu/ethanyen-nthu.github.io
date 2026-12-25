@@ -11,15 +11,16 @@
 <meta property="og:title" content="Ethan Yen 顏名宣">
 <meta property="og:description" content="Apps, games, maps and lab work by an EECS student in Hsinchu, Taiwan.">
 <meta property="og:url" content="https://ethanyen-nthu.github.io/">
-<meta property="og:image" content="https://ethanyen-nthu.github.io/img/share-2.png">
+<meta property="og:image" content="https://ethanyen-nthu.github.io/img/share-3.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/familjen.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/dela.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=4">
+<link rel="stylesheet" href="/style.css?v=5">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ethan Yen","alternateName":["顏名宣","Ming-Hsuan Yen"],"url":"https://ethanyen-nthu.github.io/","email":"mailto:ethanyen@gapp.nthu.edu.tw","affiliation":{"@type":"CollegeOrUniversity","name":"National Tsing Hua University"},"sameAs":["https://github.com/ethanyen-nthu"]}</script>
 </head>
 <body id="top">
+<canvas id="world" aria-hidden="true"></canvas>
 <a class="skip" href="#work">Skip to my work</a>
 
 <header class="bar">
@@ -35,7 +36,7 @@
   </div>
 </header>
 
-<div class="hero">
+<div class="hero scene deep">
   <section class="intro-wrap" aria-label="Introduction">
   <div class="wrap intro" id="intro">
     <h1 class="line">I’m Ethan Yen <span lang="zh-Hant">顏名宣</span>.</h1>
@@ -47,65 +48,70 @@
   <div class="wrap hero-foot">
     <a class="button" href="#contact">Get in touch</a>
     <a class="quiet" href="/Ethan_Yen_Resume.pdf" download aria-label="Résumé (PDF), download">Résumé (PDF)</a>
-    <button class="quiet" id="play" type="button" hidden>Pause the words</button>
-    <p class="aside">The words light up the way they do in <a href="#lyricbar">LyricBar</a>, my lyrics app.</p>
+    <button class="quiet" id="smash" type="button" hidden>Smash my name</button>
+    <p class="aside only-world">Or press and hold anywhere on the blocks, then let go.</p>
   </div>
-  <canvas class="beat" id="beat" aria-hidden="true"></canvas>
   </section>
 </div>
 
 <main>
-<section id="work" class="stack" aria-labelledby="work-h">
-
-  <span class="anchor" id="lyricbar"></span>
-  <article class="panel plum">
-    <div class="wrap">
-      <h2 id="work-h">Start with these four</h2>
-      <div class="split">
-        <img class="grow" src="/img/lyricbar.avif" width="1280" height="720" alt="LyricBar in full screen: an album cover on the left and large lyrics on the right, with the words being sung lit up in white.">
-        <div>
-          <h3>LyricBar</h3>
-          <p class="kind">Mac app, 2026</p>
-        <p>Time-synced lyrics for whatever is playing on your Mac: Spotify, Apple Music or YouTube. They float over your work, sit beside the camera notch or fill the screen, and light up word by word where the timing exists. It also has an equalizer, 8D audio and a vocal remover for karaoke.</p>
-        <p>I put out the first version on 2 December 2026 and passed 80 versions before the month was over. It’s free and open source, with no account.</p>
-        <p class="links"><a href="https://ethanyen-nthu.github.io/LyricBar/">Download LyricBar</a> <a href="https://github.com/ethanyen-nthu/LyricBar">LyricBar’s code</a></p>
-        </div>
+<section id="work" aria-labelledby="work-h">
+  <article class="scene plum" id="lyricbar" aria-labelledby="lyricbar-h">
+    <div class="cover">
+      <div class="wrap">
+        <h2 id="work-h" class="small">Start with these four</h2>
+        <h3 class="mega" id="lyricbar-h" style="--n:6.7;--m:6.7">LyricBar</h3>
+        <p class="cap"><strong>Mac app, 2026.</strong> Every song on your Mac, lit up word by word.</p>
       </div>
     </div>
+    <div class="wrap"><div class="card right">
+      <img loading="lazy" src="/img/lyricbar.avif" width="1280" height="720" alt="LyricBar in full screen: an album cover on the left and large lyrics on the right, with the words being sung lit up in white.">
+      <p>Time-synced lyrics for whatever is playing on your Mac: Spotify, Apple Music or YouTube. They float over your work, sit beside the camera notch or fill the screen, and light up word by word where the timing exists. It also has an equalizer, 8D audio and a vocal remover for karaoke.</p>
+        <p>I put out the first version on 2 December 2026 and passed 80 versions before the month was over. It’s free and open source, with no account.</p>
+        <p class="links"><a href="https://ethanyen-nthu.github.io/LyricBar/">Download LyricBar</a> <a href="https://github.com/ethanyen-nthu/LyricBar">LyricBar’s code</a></p>
+    </div></div>
   </article>
 
-  <span class="anchor" id="arsenal"></span>
-  <article class="panel amber">
-    <div class="wrap split">
-    <img class="wipe" loading="lazy" src="/img/arsenal.avif" width="1200" height="750" alt="Handy Arsenal gameplay: a red-haired hero carrying a large hammer beside a glowing brick forge in an autumn forest.">
-    <div>
-      <h3>Handy Arsenal <span lang="zh-Hant">隨手神兵</span></h3>
-      <p class="kind">Browser game, 2026</p>
+  <article class="scene amber" id="arsenal" aria-labelledby="arsenal-h">
+    <div class="cover">
+      <div class="wrap">
+        <h3 class="mega" id="arsenal-h" style="--n:10.9;--m:6">Handy Arsenal</h3>
+        <p class="cap"><strong>Browser game, 2026.</strong> Draw a thing, forge it, hit a monster with it. <span lang="zh-Hant">隨手神兵</span></p>
+      </div>
+    </div>
+    <div class="wrap"><div class="card left">
+      <img loading="lazy" src="/img/arsenal.avif" width="1200" height="750" alt="Handy Arsenal gameplay: a red-haired hero carrying a large hammer beside a glowing brick forge in an autumn forest.">
       <p>Draw something, or photograph an object near you, and it gets forged into a weapon you can fight with. Each monster has a weakness, so what you choose to make matters.</p>
       <p><strong>First place at a 2026 hackathon at National Taiwan Normal University.</strong> Three of us built it in 30 hours. I worked on the world: the scenery, the hero and how he moves, the monsters’ looks and the forging scene.</p>
       <p class="links"><a href="https://arsenal.looptw.com">Play Handy Arsenal</a> <a href="https://github.com/Harry1667/haquaso-game">Game’s code</a></p>
-    </div>
-    </div>
+    </div></div>
   </article>
 
-  <span class="anchor" id="ecoatlas"></span>
-  <article class="panel mint">
-    <div class="wrap split flip">
-    <img class="wipe from-right" loading="lazy" src="/img/ecoatlas.avif" width="1200" height="750" alt="Taiwan EcoAtlas home page: the headline “What the open data says about Taiwan’s environment, and what it leaves out” beside a map of Taiwan covered in weather and air stations.">
-    <div>
-      <h3>Taiwan EcoAtlas</h3>
-      <p class="kind">Interactive map, 2026</p>
+  <article class="scene sea" id="ecoatlas" aria-labelledby="ecoatlas-h">
+    <div class="cover">
+      <div class="wrap">
+        <h3 class="mega" id="ecoatlas-h" style="--n:12.5;--m:6.9">Taiwan EcoAtlas</h3>
+        <p class="cap"><strong>Interactive map, 2026.</strong> Each block is real 2023 land cover: green for forest, yellow for farms, red for towns.</p>
+      </div>
+    </div>
+    <div class="wrap"><div class="card right">
+      <img loading="lazy" src="/img/ecoatlas.avif" width="1200" height="750" alt="Taiwan EcoAtlas home page: the headline “What the open data says about Taiwan’s environment, and what it leaves out” beside a map of Taiwan covered in weather and air stations.">
       <p>Taiwan’s air, weather, forests, wildlife, culture and city trees on one map, in English and Chinese. It draws on public data, including more than 85,000 surveyed park trees in Taipei.</p>
       <p>Every layer shows where the numbers came from, how old they are and what they can’t tell you.</p>
-      <p class="links"><a href="https://taiwan-ecoatlas.vercel.app">Open the atlas</a> <a href="https://github.com/ethanyen-nthu/taiwan-ecoatlas">Atlas code</a></p>
-    </div>
-    </div>
+      <p class="fine">Land cover in the blocks: <a href="https://zenodo.org/records/14033363">2023 research classification</a>, CC BY 4.0, simplified.</p>
+        <p class="links"><a href="https://taiwan-ecoatlas.vercel.app">Open the atlas</a> <a href="https://github.com/ethanyen-nthu/taiwan-ecoatlas">Atlas code</a></p>
+    </div></div>
   </article>
 
-  <span class="anchor" id="transform3d"></span>
-  <article class="panel black" aria-labelledby="t3d-h">
-  <div class="wrap split">
-    <div class="stage" id="stage">
+  <article class="scene black" id="transform3d" aria-labelledby="transform3d-h">
+    <div class="cover">
+      <div class="wrap">
+        <h3 class="mega" id="transform3d-h" style="--n:10.5;--m:10.5">Transform3D</h3>
+        <p class="cap"><strong>Open-source tool, 2026.</strong> This cup was a flat picture. So was the dagger.</p>
+      </div>
+    </div>
+    <div class="wrap"><div class="card left">
+      <div class="stage" id="stage">
       <img loading="lazy" src="/img/transform3d.avif" width="1600" height="406" alt="Six 3D models made from flat pictures: a dagger and an ornate cup, each from the front and at an angle, then a scythe and a spear.">
       <canvas id="spin" aria-hidden="true"></canvas>
       <div class="controls">
@@ -119,27 +125,26 @@
         <label class="turn">Turn it <input type="range" id="turn" min="-180" max="180" value="25"></label>
       </div>
     </div>
-    <div>
-        <h3 id="t3d-h">Transform3D</h3>
-        <p class="kind">Open-source tool, 2026</p>
-        <p>One flat picture goes in and a 3D model you can hold in a game comes out. An existing AI model, Stable Fast 3D, guesses the rough shape. My tool then fixes the thickness, puts the original picture back on the surface and designs the sides.</p>
+      <p>One flat picture goes in and a 3D model you can hold in a game comes out. An existing AI model, Stable Fast 3D, guesses the rough shape. My tool then fixes the thickness, puts the original picture back on the surface and designs the sides.</p>
         <p>I built it for the same hackathon as Handy Arsenal. It’s free, open source and runs on a MacBook. Round things are still the hardest: turn the cup and you’ll see its side is stretched.</p>
         <p class="links"><a href="https://github.com/ethanyen-nthu/Transform3D">See Transform3D on GitHub</a></p>
-    </div>
-  </div>
+    </div></div>
   </article>
+
 </section>
 
-<section id="experience" class="wrap" aria-labelledby="exp-h">
+<section id="experience" class="solid" aria-labelledby="exp-h">
+<div class="wrap">
   <h2 id="exp-h">Where I’ve worked</h2>
   <ol class="jobs">
     <li><p class="when">Mar 2024 to now</p><div><h3>M&amp;M Reality Holding</h3><p class="kind">Software engineering intern, Prague (remote)</p><ul><li>Build and maintain the front end of websites and apps for a real-estate business.</li><li>Help with software and data tasks, including how back-end data is organized and statistical analysis.</li></ul></div></li>
     <li><p class="when">Summer 2025</p><div><h3>MSS Corps</h3><p class="kind">Materials analysis intern, San Jose, California</p><ul><li>Helped examine semiconductors and other materials with scanning electron microscopes (SEM), focused ion beam (FIB) tools and some TEM work.</li><li>Supported ion beam milling and sample inspection in Auto Slice &amp; View 5, 40 hours a week for eight weeks.</li></ul></div></li>
     <li><p class="when">Jan to Jun 2024</p><div><h3>National Tsing Hua University</h3><p class="kind">Research assistant, Chemical Engineering, with Prof. Sinn-Wen Chen</p><ul><li>Analyzed data for a study of how bismuth, indium and selenium combine (the Bi-In-Se phase diagram).</li><li>Organized and interpreted technical information for the project.</li></ul></div></li>
   </ol>
+</div>
 </section>
 
-<section class="block sky strengths" aria-labelledby="str-h">
+<section class="block solid sky strengths" aria-labelledby="str-h">
 <div class="wrap">
   <h2 id="str-h">What I’m good at</h2>
   <dl>
@@ -160,7 +165,8 @@
 </div>
 </section>
 
-<section id="education" class="wrap edu" aria-labelledby="edu-h">
+<section id="education" class="solid edu" aria-labelledby="edu-h">
+<div class="wrap">
   <h2 id="edu-h">Education</h2>
   <div class="schools">
     <article>
@@ -185,11 +191,14 @@
       </dl>
     </article>
   </div>
+</div>
 </section>
 
-<section class="block tomato lead-sec" aria-labelledby="led-h">
-<div class="wrap">
-  <h2 id="led-h">Leading and winning</h2>
+<section id="leading" class="lead-sec" aria-labelledby="led-h">
+<div class="scene tomato"><div class="cover"><div class="wrap">
+  <h2 id="led-h" class="mega" style="--n:19;--m:7">Leading and winning</h2>
+</div></div></div>
+<div class="solid tomato list"><div class="wrap">
   <ol class="jobs">
     <li><p class="big">1st <span class="when">2026</span></p><div><h3>First place, National Taiwan Normal University hackathon</h3><p>A team of three with 30 hours to build a complete 3D game. That game is <a href="#arsenal">Handy Arsenal</a>.</p></div></li>
     <li><p class="big">Gold <span class="when">Mar 2025</span></p><div><h3>Gold medal, Enterprise Leadership Conference</h3><p class="kind">Team Chief Technology Officer, Silicon Valley West</p><p>Built the working website for our six-student company, and helped shape the business and pitch it in a mock venture-capital round against nine other teams.</p></div></li>
@@ -198,9 +207,10 @@
   </ol>
   <p class="also"><strong>Also:</strong> President’s Volunteer Service Award (Silver) and a Cisco Networking Academy certificate.</p>
 </div>
-</section>
+</div></section>
 
-<section class="wrap more" aria-labelledby="more-h">
+<section class="solid more" aria-labelledby="more-h">
+<div class="wrap">
   <h2 id="more-h">More projects</h2>
   <div class="trio">
     <article>
@@ -244,14 +254,15 @@
     <div><dt>Trading strategy test</dt><dd>Runs a crypto strategy someone else published, with pretend money, to find out whether its results hold up. <strong>My part:</strong> the test, not the strategy.</dd></div>
     <div><dt>NotePilot</dt><dd>A study helper for handwritten notes that can give a hint before it gives an answer. <a href="https://github.com/ethanyen-nthu/notepilot-ai">NotePilot on GitHub</a></dd></div>
   </dl>
+</div>
 </section>
 
-<section id="story" class="story" aria-labelledby="story-h">
+<section id="story" class="scene lemon" aria-labelledby="story-h">
   <div class="wrap">
-    <h2 id="story-h">I’ve been the new kid a lot</h2>
-    <p class="wide">Taiwanese, American, British and international school systems, and three high schools on three continents. I got used to starting from zero, asking questions and catching up.</p>
-    <div class="trip">
-      <div class="globe-box"><canvas id="globe" aria-hidden="true"></canvas></div>
+    <div class="open">
+      <h2 id="story-h">I’ve been the new kid a lot</h2>
+      <p class="wide">Taiwanese, American, British and international school systems, and three high schools on three continents. I got used to starting from zero, asking questions and catching up.</p>
+    </div>
       <ol class="places" id="places">
         <li data-lon="120.68" data-lat="24.15"><span class="place">Taichung</span><span class="when">until 2018</span><span class="what">Where I started, in Taiwan.</span></li>
         <li data-lon="-82.46" data-lat="27.95"><span class="place">Tampa</span><span class="when">2019</span><span class="what">Half a year of American elementary school.</span></li>
@@ -260,15 +271,17 @@
         <li data-lon="-121.96" data-lat="37.35"><span class="place">Santa Clara</span><span class="when">2024 to 2026</span><span class="what">High school diploma, and a summer with electron microscopes.</span></li>
         <li data-lon="120.97" data-lat="24.8"><span class="place">Hsinchu</span><span class="when">now</span><span class="what">Back in Taiwan at National Tsing Hua University, class of 2030.</span></li>
       </ol>
-    </div>
   </div>
 </section>
 </main>
 
 <footer id="contact" class="contact" aria-labelledby="con-h">
-  <div class="wrap">
-    <h2 id="con-h" class="hello"><span>Hello.</span> <span lang="zh-Hant">你好.</span> <span lang="cs">Ahoj.</span></h2>
-    <p class="wide">Say it in any of the three. I’m looking for internships and research in software or electrical engineering, and I like hearing from people who want to build something.</p>
+  <div class="scene deep"><div class="cover"><div class="wrap">
+    <h2 id="con-h" class="mega" style="--n:9;--m:5">Say hello</h2>
+    <p class="cap">In English, <span lang="zh-Hant">中文</span> or Czech. <button class="quiet" id="again" type="button" hidden>Say it in the next one</button></p>
+  </div></div></div>
+  <div class="solid deep last"><div class="wrap">
+    <p class="wide">I’m looking for internships and research in software or electrical engineering, and I like hearing from people who want to build something.</p>
     <p class="email"><a href="mailto:ethanyen@gapp.nthu.edu.tw">ethanyen@<wbr>gapp.nthu.edu.tw</a></p>
     <p class="contact-row">
       <button class="button" id="copy" type="button" hidden>Copy email address</button>
@@ -277,8 +290,10 @@
       <span id="copied" role="status"></span>
     </p>
   </div>
+</div>
 </footer>
-<script src="/site.js?v=4" defer></script>
-<script src="/js/globe.js?v=4" defer></script>
+<button class="motion" id="play" type="button" hidden><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path class="i-pause" d="M4 2h3.5v14H4zM10.500 2H14v14h-3.500z"/><path class="i-play" d="M4 2l11 7-11 7z"/></svg><span class="vh">Pause motion</span></button>
+<script src="/site.js?v=5" defer></script>
+<script type="module" src="/js/world.js?v=5"></script>
 </body>
 </html>
