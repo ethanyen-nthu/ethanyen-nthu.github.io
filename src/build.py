@@ -1,6 +1,6 @@
 """Builds every page of the site. Run from the repository root: python3 src/build.py"""
 import pathlib
-V = "15"
+V = "16"
 SITE = "https://ethanyen-nthu.github.io"
 MAIL = "ethanyen@gapp.nthu.edu.tw"
 GH = "https://github.com/"

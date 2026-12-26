@@ -234,4 +234,4 @@ html:not(.live) .city .still{display:block;position:absolute;inset:0;width:100%;
 html:not(.live) .city .cap,html:not(.live) .line .gap{opacity:1}
 html:not(.live) .dusk h1{top:clamp(64px,8.5svh,96px)}
 html:not(.live) .city .cap{bottom:auto;top:clamp(80px,12vh,110px)}
-.dusk .say div>p+*{margin-top:14px}
+.dusk .say div>p:first-child{padding-bottom:14px}
