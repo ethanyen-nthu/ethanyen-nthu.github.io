@@ -236,10 +236,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--link);outline-offse
 .with-globe .place,.with-globe .what,.with-globe .when{color:oklch(.45 .05 200);transition:color .25s ease}
 .with-globe .here .place,.with-globe .here .what,.with-globe .here .when{color:var(--ink)}
 .with-globe .places .place{font-size:clamp(3rem,6.6vw,5.75rem)}
-#hellos{position:relative;height:62vh}
+#hellos{position:absolute;inset:0 0 auto;height:40.5%}
 #hellos svg{position:absolute;inset:clamp(10px,1.4vw,20px);width:auto;height:auto;width:calc(100% - 2*clamp(10px,1.4vw,20px));height:calc(100% - 2*clamp(10px,1.4vw,20px));clip-path:inset(0 0 100% 0);transition:clip-path .4s cubic-bezier(.77,0,.175,1)}
 #hellos svg.on{clip-path:inset(0)}
-#hellos svg:nth-child(1){color:var(--lemon)}#hellos svg:nth-child(2){color:var(--coral)}#hellos svg:nth-child(3){color:var(--mint)}
+#hellos svg:nth-child(1){color:#c4271d}#hellos svg:nth-child(2){color:#4a0f14}#hellos svg:nth-child(3){color:#052e34}
 .contact .cap{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin-top:8px}
 .last{padding-top:clamp(32px,4vw,56px)}
 .solid.deep,.solid.tomato{color:var(--fg)}
@@ -257,7 +257,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--link);outline-offse
   #hammer{height:54%}
   .turner{left:50%;top:21%;height:auto;width:72vw;transform:translateX(-50%)}
   .say{top:5%;width:calc(100% - 40px);font-size:11.5vw}
-  .one{height:46vh}#hellos{height:44vh}
+  .one{height:46vh}
   .with-globe .trip{display:block}
   .with-globe .globe-box{height:46dvh;background:#f0ec62;z-index:1;margin-top:24px}
   .with-globe #globe{width:min(88%,42dvh)}
@@ -362,3 +362,14 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--link);outline-offse
 .zh .show h3{font:400 clamp(2rem,5.6vw,4.5rem)/1.15 var(--display);margin-bottom:20px}
 .zh .show .card{margin-block:0}
 .zh .jobs h3,.zh #experience .jobs h3{font:700 1.375rem/1.4 var(--font)}
+/* the photo: big letters in the sky, his head in front of them */
+.meet{position:relative;overflow:hidden;aspect-ratio:1932/1421}
+.meet picture{position:absolute;inset:0;display:block}
+.meet picture img{width:100%;height:100%;object-fit:cover;border-radius:0;background:none}
+.meet .front{pointer-events:none}
+.contact .cap{margin-top:22px}
+.me{display:flex;align-items:center;gap:18px}
+.me img{flex:none;width:clamp(72px,8.6vw,124px);height:auto;border-radius:14px;background:none}
+@media(max-width:820px){.meet{aspect-ratio:1200/1600}#hellos{height:33%}.me{gap:12px}.me img{width:68px;border-radius:10px}}
+.meet img,.me img{outline:0;box-shadow:none;border:0;margin:0}
+@media(min-width:821px){.strip .me h1 span{display:block}}

@@ -1,6 +1,6 @@
 """Writes the case study pages in /work/. Run from the repository root: python3 src/pages.py"""
 import pathlib
-V = "8"
+V = "9"
 GH = "https://github.com/"
 LB, EA, T3, HA = (GH + r for r in ("ethanyen-nthu/LyricBar", "ethanyen-nthu/taiwan-ecoatlas", "ethanyen-nthu/Transform3D", "Harry1667/haquaso-game"))
 
@@ -136,7 +136,7 @@ for slug, p in P.items():
 <footer>
 <a class="nextup {nx['tone']}" href="/work/{p['next']}/"><span class="wrap"><span>Next project</span> <span class="mega" style="--n:{nx['n']};--m:{nx['m']}">{nx['name']}</span></span></a>
 <div class="solid deep contact last"><div class="wrap">
-  <p class="wide">Questions about any of this? I’m happy to walk you through it.</p>
+  <div class="me"><img loading="lazy" src="/img/ethan.avif" width="480" height="480" alt="Ethan Yen"><p class="wide">Questions about any of this? I’m happy to walk you through it.</p></div>
   <p class="email"><a href="mailto:ethanyen@gapp.nthu.edu.tw">ethanyen@<wbr>gapp.nthu.edu.tw</a></p>
   <p class="contact-row"><a href="/#work">All my work</a> <a href="/Ethan_Yen_Resume.pdf" download>Download résumé (PDF)</a> <a href="https://github.com/ethanyen-nthu">GitHub: ethanyen-nthu</a></p>
 </div></div>

@@ -19,7 +19,7 @@
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/img/touch.png">
 <link rel="preload" href="/fonts/dela-tc.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=8">
+<link rel="stylesheet" href="/style.css?v=9">
 <style>@font-face{font-family:"Dela TC";src:url(/fonts/dela-tc.woff2) format("woff2");font-display:swap}</style>
 </head>
 <body class="case zh" id="top">
@@ -40,7 +40,7 @@
 <div class="lemon hello">
   <h1 class="huge">顏名宣</h1>
   <div class="wrap">
-    <h2>我是 Ethan</h2>
+    <div class="me"><img src="/img/ethan.avif" width="480" height="480" alt="顏名宣，戴眼鏡、穿深色西裝"><h2>我是 Ethan</h2></div>
     <p>我在台中、美國坦帕和布拉格長大，在美國聖塔克拉拉讀完高中，現在是清華大學電機資訊學院學士班大一學生。我喜歡做大家打得開、真的用得到的東西。<strong>我正在找實習和研究機會。</strong></p>
     <p class="go"><a class="button dark" href="#contact">聯絡我</a> <a class="button line" href="/Ethan_Yen_Resume.pdf" download>下載履歷（英文 PDF）</a></p>
   </div>
@@ -121,11 +121,17 @@
 </div></section>
 </main>
 
-<footer id="contact" class="solid deep contact last"><div class="wrap">
+<footer id="contact" class="contact">
+<div class="deep"><div class="meet">
+<picture><source media="(max-width:820px)" srcset="/img/hello-tall.avif" width="1200" height="1600"><img loading="lazy" src="/img/hello-wide.avif" width="1932" height="1421" alt="顏名宣穿著深色西裝，傍晚靠在石造陽台邊，望向遠方，身後是小鎮和山。"></picture>
+<div id="hellos"><svg class="big-word on" viewBox="-11 -767 1979 780" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M767 -485Q774 -509 776 -540H746V-107Q746 -60 728 -38Q709 -17 658 -10Q606 -2 493 -2Q493 -55 479 -115Q472 -81 459 -32Q423 -52 375 -70Q327 -88 284 -97V3H70V-220Q48 -210 33 -206Q29 -288 21 -346Q13 -403 -11 -465Q56 -465 77 -503Q87 -522 87 -625Q87 -701 82 -756L312 -755Q310 -662 304 -598Q355 -668 355 -764L549 -762Q547 -738 545 -726H967Q967 -645 966 -593Q964 -541 957 -485ZM548 -229V-540H491Q482 -519 462 -485L525 -478Q514 -311 495 -199Q522 -200 533 -204Q544 -207 546 -212Q548 -217 548 -229ZM934 -469Q935 -373 946 -290Q957 -206 981 -71Q936 -67 880 -58Q825 -48 786 -37Q772 -200 769 -464ZM284 -107Q304 -166 323 -228Q342 -291 355 -344L328 -317Q322 -336 312 -376Q299 -434 286 -469L284 -461ZM1968 -475V-288H1855V-173Q1855 -100 1838 -66Q1821 -31 1764 -16Q1708 -1 1584 -1Q1537 -1 1511 -2Q1513 -26 1513 -38Q1513 -105 1484 -183L1375 -44L1357 -59Q1331 -83 1307 -102Q1226 -29 1101 13Q1079 -39 1053 -80Q1027 -122 983 -171Q1085 -193 1147 -227Q1086 -270 1030 -304Q1063 -404 1078 -531H1016V-695H1092L1096 -767H1288L1287 -743Q1287 -727 1285 -695H1475V-747H1906L1952 -587Q1908 -522 1865 -475ZM1530 -208Q1591 -201 1607 -201Q1633 -201 1640 -212Q1647 -222 1647 -256V-288H1488V-475H1647V-531H1681Q1702 -547 1721 -568H1475Q1469 -473 1455 -398Q1441 -322 1415 -259L1484 -214ZM1267 -531Q1255 -449 1231 -375L1261 -357Q1286 -421 1297 -531Z"/></svg></div>
+<picture class="front"><source media="(max-width:820px)" srcset="/img/hello-tall-front.webp"><img loading="lazy" src="/img/hello-wide-front.webp" alt=""></picture>
+</div></div>
+<div class="solid deep last"><div class="wrap">
   <h2>聯絡我</h2>
   <p class="wide">有軟體或電機方面的實習、研究機會，或想一起做點什麼，都歡迎寫信給我。</p>
   <p class="email"><a href="mailto:ethanyen@gapp.nthu.edu.tw">ethanyen@<wbr>gapp.nthu.edu.tw</a></p>
   <p class="contact-row"><a href="/Ethan_Yen_Resume.pdf" download>下載履歷（英文 PDF）</a> <a href="https://github.com/ethanyen-nthu">GitHub：ethanyen-nthu</a> <a href="/" lang="en" hreflang="en">Full site in English</a></p>
-</div></footer>
+</div></div></footer>
 </body>
 </html>
