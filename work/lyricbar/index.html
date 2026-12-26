@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LyricBar: how it hears each word | Ethan Yen</title>
 <meta name="description" content="How LyricBar times each sung word on your Mac, how that was measured, and what still doesn’t work.">
-<meta name="theme-color" content="#f9fbfb" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0e1518" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0a1220">
 <link rel="canonical" href="https://ethanyen-nthu.github.io/work/lyricbar/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="LyricBar: how it hears each word | Ethan Yen">
@@ -16,40 +15,34 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/img/touch.png">
-<link rel="preload" href="/familjen.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=10">
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preload" href="/mona.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=15">
 </head>
 <body class="case">
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar"><div class="wrap">
-  <a class="name" href="/">Ethan Yen</a>
-  <nav aria-label="Main"><a href="/#work">Work</a><a href="/#experience">Experience</a><a href="/#about">About</a><a href="/#contact">Contact</a></nav>
-  <div class="tools"><a href="/zh/" lang="zh-Hant" hreflang="zh-Hant">中文</a><button class="theme" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg></button></div>
-</div></header>
+<header class="bar"><a class="name" href="/">Ethan Yen</a><a href="/#work">Work</a> <a href="/#experience">Experience</a> <a href="/#contact">Contact</a> <a href="/zh/" lang="zh-Hant" hreflang="zh-Hant">中文</a></header>
 <main id="main">
-<div class="top"><div class="wrap">
+<section class="top nightc pad" data-ground="night">
   <h1>LyricBar</h1>
   <p class="lede">A free Mac app that shows the words of a song as they’re sung.</p>
-  <p class="go"><a class="button main" href="https://ethanyen-nthu.github.io/LyricBar/">Download LyricBar</a> <a class="button" href="https://github.com/ethanyen-nthu/LyricBar">Read the code</a></p>
-  <div class="wide"><figure class="shots"><div class="stage" style="view-transition-name:shot-lyricbar"><img src="/img/lyricbar-stage.avif" width="1280" height="720" alt="LyricBar in full screen: album cover on the left, large lyrics on the right, with the words being sung lit up in white." class="on" fetchpriority="high"><img src="/img/lyricbar-poster.avif" width="1280" height="720" alt="LyricBar’s poster look: very large lyrics on a dark amber background." loading="lazy"><img src="/img/lyricbar-menu.avif" width="728" height="510" alt="LyricBar’s menu bar panel in dark and light, with playback buttons and the lyrics below." class="fit" loading="lazy"><img src="/img/lyricbar-floating.avif" width="1560" height="400" alt="Four styles for the floating lyrics window: amber, champagne, frosted and noir." class="fit" loading="lazy"><img src="/img/lyricbar-settings.avif" width="1728" height="770" alt="LyricBar’s settings window in dark and light." class="fit" loading="lazy"></div><div class="tabs" role="tablist" aria-label="Screens" hidden><button type="button" role="tab" aria-selected="true">Full screen</button><button type="button" role="tab" aria-selected="false">Poster look</button><button type="button" role="tab" aria-selected="false">Menu bar</button><button type="button" role="tab" aria-selected="false">Floating lyrics</button><button type="button" role="tab" aria-selected="false">Settings</button></div></figure></div>
+  <p class="links"><a href="https://ethanyen-nthu.github.io/LyricBar/">Download LyricBar</a> <a href="https://github.com/ethanyen-nthu/LyricBar">Read the code</a></p>
+  <figure class="shots"><div class="stage wide"><img src="/img/lyricbar-stage.avif" width="1280" height="720" alt="LyricBar in full screen: album cover on the left, large lyrics on the right, with the words being sung lit up in white." class="on" fetchpriority="high"><img src="/img/lyricbar-poster.avif" width="1280" height="720" alt="LyricBar’s poster look: very large lyrics on a dark amber background." loading="lazy"><img src="/img/lyricbar-menu.avif" width="728" height="510" alt="LyricBar’s menu bar panel in dark and light, with playback buttons and the lyrics below." class="fit" loading="lazy"><img src="/img/lyricbar-floating.avif" width="1560" height="400" alt="Four styles for the floating lyrics window: amber, champagne, frosted and noir." class="fit" loading="lazy"><img src="/img/lyricbar-settings.avif" width="1728" height="770" alt="LyricBar’s settings window in dark and light." class="fit" loading="lazy"></div><div class="tabs" role="tablist" aria-label="Screens" hidden><button type="button" role="tab" aria-selected="true">Full screen</button><button type="button" role="tab" aria-selected="false">Poster look</button><button type="button" role="tab" aria-selected="false">Menu bar</button><button type="button" role="tab" aria-selected="false">Floating lyrics</button><button type="button" role="tab" aria-selected="false">Settings</button></div></figure>
   <dl class="facts"><div><dt>When</dt><dd>First version 2 December 2026, still going</dd></div><div><dt>My part</dt><dd>It’s my project. I decide what goes in, test it and release it.</dd></div><div><dt>Built with</dt><dd>Swift, and AI coding tools</dd></div><div><dt>Price</dt><dd>Free and open source, no account</dd></div></dl>
-</div></div>
-<section><div class="wrap"><section class="part"><h2>The problem</h2><div><p>Most lyrics on the web are timed line by line, and often a little off. If you only know when a line starts, you have to guess when each word is sung. Fast parts, long notes and pauses all break the guess.</p></div></section><section class="part"><h2>The idea</h2><div><p>The words are already known. Only their times are missing. So LyricBar takes the voice out of the music, listens for the sounds the lyrics say must come next, and works out where each word falls.</p><p>It all runs on your own Mac. It keeps the times, throws the sound away and sends nothing anywhere.</p></div></section></div></section>
-<section class="moment"><div class="wrap"><div><h2>Words lit within 0.3 seconds of being sung</h2>
+</section>
+<section class="body dayc pad" data-ground="day"><div class="part"><h2>The problem</h2><div><p>Most lyrics on the web are timed line by line, and often a little off. If you only know when a line starts, you have to guess when each word is sung. Fast parts, long notes and pauses all break the guess.</p></div></div><div class="part"><h2>The idea</h2><div><p>The words are already known. Only their times are missing. So LyricBar takes the voice out of the music, listens for the sounds the lyrics say must come next, and works out where each word falls.</p><p>It all runs on your own Mac. It keeps the times, throws the sound away and sends nothing anywhere.</p></div></div></section>
+<section class="moment nightc pad" data-ground="night"><h2>Words lit within 0.3 seconds of being sung</h2>
 <dl class="meter"><div style="--v:55%"><dt>Guessing from the line times</dt><dd>55%</dd></div><div class="good" style="--v:95%"><dt>Listening to the song</dt><dd>95%</dd></div></dl>
-<p class="muted">Measured with the app’s own code on 16 songs in English, French, German and Spanish, with every word timed by hand. The two listening networks are other people’s open-source work. <a href="https://github.com/ethanyen-nthu/LyricBar/tree/main/scripts/word-model">How it was measured</a></p></div></div></section>
-<section><div class="wrap"><section class="part"><h2>The bug I like most</h2><div><p>LyricBar can add effects to your music, like an equalizer or reverb. To do that it plays its own changed copy of the sound. Until version 0.7.57 it was also listening to that copy, so it was trying to understand a song with an echo on top.</p><p>Now it listens to the music before any effect is added.</p></div></section><section class="part"><h2>How I know it still works</h2><div><p>Every change runs more than 700 automated tests on a Mac in the cloud. Then a second check opens the real app, goes through its windows and settings, and looks up real lyrics.</p><p><a href="https://github.com/ethanyen-nthu/LyricBar/tree/main/Tests">See the tests</a></p></div></section><section class="part"><h2>What isn’t good yet</h2><div><ul><li>The first time you play a song, some words still follow the guess. From the second play it uses what it heard.</li><li>Rap, choirs and voices behind heavy effects do worse.</li><li>In tests with a single singer, Mandarin reached 96%, Korean 82% and Japanese 77%. Real records in those languages haven’t been measured.</li><li>YouTube support is a beta and has had little testing on real Macs.</li></ul><p><a href="https://github.com/ethanyen-nthu/LyricBar#honest-status">The full list is in the project’s own notes</a></p></div></section></div></section>
-<div class="next"><div class="wrap"><a href="/work/ecoatlas/"><span>Next project</span> <strong>Taiwan EcoAtlas</strong></a></div></div>
+<p class="muted">Measured with the app’s own code on 16 songs in English, French, German and Spanish, with every word timed by hand. The two listening networks are other people’s open-source work. <a href="https://github.com/ethanyen-nthu/LyricBar/tree/main/scripts/word-model">How it was measured</a></p></section>
+<section class="body dayc pad" data-ground="day"><div class="part"><h2>The bug I like most</h2><div><p>LyricBar can add effects to your music, like an equalizer or reverb. To do that it plays its own changed copy of the sound. Until version 0.7.57 it was also listening to that copy, so it was trying to understand a song with an echo on top.</p><p>Now it listens to the music before any effect is added.</p></div></div><div class="part"><h2>How I know it still works</h2><div><p>Every change runs more than 700 automated tests on a Mac in the cloud. Then a second check opens the real app, goes through its windows and settings, and looks up real lyrics.</p><p><a href="https://github.com/ethanyen-nthu/LyricBar/tree/main/Tests">See the tests</a></p></div></div><div class="part"><h2>What isn’t good yet</h2><div><ul><li>The first time you play a song, some words still follow the guess. From the second play it uses what it heard.</li><li>Rap, choirs and voices behind heavy effects do worse.</li><li>In tests with a single singer, Mandarin reached 96%, Korean 82% and Japanese 77%. Real records in those languages haven’t been measured.</li><li>YouTube support is a beta and has had little testing on real Macs.</li></ul><p><a href="https://github.com/ethanyen-nthu/LyricBar#honest-status">The full list is in the project’s own notes</a></p></div></div></section>
+<a class="next deepc pad" data-ground="night" href="/work/ecoatlas/">Next <strong>Taiwan EcoAtlas</strong></a>
 </main>
-<footer id="contact" class="contact"><div class="wrap">
-  <h2>Get in touch</h2>
-  <p class="lede">I’m looking for internships, remote software work and research. Email is the best way to reach me.</p>
-  <p class="email"><a href="mailto:ethanyen@gapp.nthu.edu.tw">ethanyen@<wbr>gapp.nthu.edu.tw</a></p>
-  <p class="go"><button class="button" id="copy" type="button" hidden>Copy email address</button> <a class="button" href="/Ethan_Yen_Resume.pdf" download>Download résumé (PDF)</a> <a class="button" href="https://github.com/ethanyen-nthu">GitHub</a></p>
-  <p id="copied" role="status"></p>
-  <p class="fine"><span>Ethan Yen 顏名宣, Hsinchu, Taiwan</span> <span>This site uses no framework and doesn’t track you. <a href="https://github.com/ethanyen-nthu/ethanyen-nthu.github.io">See its code</a></span></p>
-</div></footer>
-<script src="/site.js?v=10" defer></script>
+<footer id="contact" class="contact dayc pad" data-ground="day">
+  <h2>Write to me</h2>
+  <p class="lede">I’m looking for internships, remote software work and research. I also like hearing from people who want to build something.</p>
+  <p class="email"><a href="mailto:ethanyen@gapp.nthu.edu.tw">ethanyen@gapp.nthu.edu.tw</a></p>
+  <p class="links"><button id="copy" type="button" hidden>Copy email address</button> <a href="/Ethan_Yen_Resume.pdf" download>Download résumé (PDF)</a> <a href="https://github.com/ethanyen-nthu">GitHub</a> <span id="copied" role="status"></span></p>
+  <p class="fine"><span>Ethan Yen 顏名宣, Hsinchu, Taiwan</span> <a href="https://github.com/ethanyen-nthu/ethanyen-nthu.github.io">See this site’s code</a></p>
+</footer>
+<script src="/site.js?v=15" defer></script>
 </body>
 </html>

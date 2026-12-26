@@ -1,13 +1,13 @@
 """Builds every page of the site. Run from the repository root: python3 src/build.py"""
 import pathlib
-V = "10"
+V = "15"
 SITE = "https://ethanyen-nthu.github.io"
 MAIL = "ethanyen@gapp.nthu.edu.tw"
 GH = "https://github.com/"
 LB, EA, T3, HA = (GH + r for r in ("ethanyen-nthu/LyricBar", "ethanyen-nthu/taiwan-ecoatlas", "ethanyen-nthu/Transform3D", "Harry1667/haquaso-game"))
 
 def part(title, body):
-    return f'<section class="part"><h2>{title}</h2><div>{body}</div></section>'
+    return f'<div class="part"><h2>{title}</h2><div>{body}</div></div>'
 
 P = {}
 P["lyricbar"] = dict(
@@ -119,26 +119,24 @@ S = {
 ZHT = {"Full screen": "全螢幕", "Poster look": "海報風格", "Menu bar": "選單列", "Floating lyrics": "浮動歌詞", "Settings": "設定", "Home": "首頁", "Map": "地圖", "Air trend": "空氣趨勢", "Wildlife": "野生動物", "Looks": "外觀", "Day and night": "日夜切換", "Folder colors": "資料夾顏色", "Stand By": "待機時鐘"}
 ZHALT = {"lyricbar": "LyricBar 畫面", "ecoatlas": "臺灣環境與文化地圖畫面", "sill": "Sill 畫面"}
 
-def shots(slug, one=None, first=False, zh=False):
-    """The picture area of a project. More than one screen gets buttons to switch between them."""
+
+def shots(slug, one=None, first=False, zh=False, shape=""):
+    """A project's screens. More than one gets buttons to switch between them."""
     items = S.get(slug) or [(one[0].rsplit(".", 1)[0], one[1], one[2], "", one[3], 0)]
     imgs = ""
     for i, (f, w, h, t, alt, fit) in enumerate(items):
         if zh and t: alt = f"{ZHALT[slug]}：{ZHT[t]}"
         cls = " ".join(c for c in ("on" if i == 0 else "", "fit" if fit else "") if c)
         imgs += f'<img src="/img/{f}.avif" width="{w}" height="{h}" alt="{alt}"' + (f' class="{cls}"' if cls else "") + (' fetchpriority="high"' if first and i == 0 else ' loading="lazy"') + ">"
-    label = "畫面" if zh else "Screens"
-    tabs = "" if len(items) < 2 else f'<div class="tabs" role="tablist" aria-label="{label}" hidden>' + "".join(f'<button type="button" role="tab" aria-selected="{"true" if i == 0 else "false"}">{ZHT[x[3]] if zh else x[3]}</button>' for i, x in enumerate(items)) + "</div>"
-    return f'<figure class="shots"><div class="stage" style="view-transition-name:shot-{slug}">{imgs}</div>{tabs}</figure>'
+    tabs = "" if len(items) < 2 else f'<div class="tabs" role="tablist" aria-label="{"畫面" if zh else "Screens"}" hidden>' + "".join(f'<button type="button" role="tab" aria-selected="{"true" if i == 0 else "false"}">{ZHT[x[3]] if zh else x[3]}</button>' for i, x in enumerate(items)) + "</div>"
+    return f'<figure class="shots"><div class="stage {shape}">{imgs}</div>{tabs}</figure>'
 
-LD = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","image":"%s/img/ethan-tall.avif","name":"Ethan Yen","alternateName":["顏名宣","Ming-Hsuan Yen"],"url":"%s/","email":"mailto:%s","jobTitle":"Electrical engineering and computer science student","affiliation":{"@type":"CollegeOrUniversity","name":"National Tsing Hua University"},"alumniOf":{"@type":"HighSchool","name":"Santa Clara High School"},"knowsLanguage":["en","zh-Hant","cs"],"award":["First place, National Taiwan Normal University hackathon 2026"],"sameAs":["https://github.com/ethanyen-nthu"]}</script>' % (SITE, SITE, MAIL)
-
-ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg>'
+def links(*l): return '<p class="links">' + " ".join(f'<a href="{u}">{t}</a>' for u, t in l) + "</p>"
 
 def page(path, title, desc, main, share, zh=False, home=False, cls="", extra="", index=True):
-    root = "" if home else ("/zh/" if zh else "/")
-    nav = [("work", "作品"), ("experience", "經歷"), ("about", "關於我"), ("contact", "聯絡")] if zh else [("work", "Work"), ("experience", "Experience"), ("about", "About"), ("contact", "Contact")]
-    links = "".join(f'<a href="{root}#{i}">{t}</a>' for i, t in nav)
+    root = "" if home else "/"
+    nav = [("work", "作品"), ("experience", "經歷"), ("contact", "聯絡")] if zh else [("work", "Work"), ("experience", "Experience"), ("contact", "Contact")]
+    items = " ".join(f'<a href="{root}#{i}">{t}</a>' for i, t in nav)
     other = '<a href="/" lang="en" hreflang="en">English</a>' if zh else '<a href="/zh/" lang="zh-Hant" hreflang="zh-Hant">中文</a>'
     alt = f'<link rel="alternate" hreflang="en" href="{SITE}/"><link rel="alternate" hreflang="zh-Hant" href="{SITE}/zh/">' if home else ""
     html = f"""<!doctype html>
@@ -149,8 +147,7 @@ def page(path, title, desc, main, share, zh=False, home=False, cls="", extra="",
 <title>{title}</title>
 <meta name="description" content="{desc}">
 {'' if index else '<meta name="robots" content="noindex">'}
-<meta name="theme-color" content="#f9fbfb" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0e1518" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="{'#9cbbe4' if home else '#0a1220'}">
 <link rel="canonical" href="{SITE}/{path}">
 {alt}
 <meta property="og:type" content="{'profile' if home else 'article'}">
@@ -161,19 +158,14 @@ def page(path, title, desc, main, share, zh=False, home=False, cls="", extra="",
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/img/touch.png">
-<link rel="preload" href="/familjen.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/mona.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css?v={V}">
-<script>try{{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 {extra}
 </head>
-<body{f' class="{cls}"' if cls else ''}>
-<a class="skip" href="#main">{'跳到內容' if zh else 'Skip to content'}</a>
-<header class="bar"><div class="wrap">
-  <a class="name" href="{'/zh/' if zh else '/'}">{'顏名宣' if zh else 'Ethan Yen'}</a>
-  <nav aria-label="{'主選單' if zh else 'Main'}">{links}</nav>
-  <div class="tools">{other}<button class="theme" type="button" hidden>{ICON}</button></div>
-</div></header>
-<main id="main">
+<body class="{cls}{' zhp' if zh else ''}">
+<a class="skip" href="#work">{'跳到作品' if zh else 'Skip to my work'}</a>
+<header class="bar"><a class="name" href="{'/zh/' if zh else '/'}">{'顏名宣' if zh else 'Ethan Yen'}</a>{items} {other}</header>
+<main>
 {main}
 </main>
 {contact(zh)}
@@ -181,211 +173,203 @@ def page(path, title, desc, main, share, zh=False, home=False, cls="", extra="",
 </body>
 </html>
 """
+    if not home: html = html.replace('href="#work">Skip to my work', 'href="#main">Skip to content').replace("<main>", '<main id="main">')
     out = pathlib.Path(path if path.endswith(".html") else (path + "index.html"))
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("\n".join(l for l in html.split("\n") if l.strip()) + "\n")
     print(out, len(html))
 
 def contact(zh):
-    mail = f'<p class="email"><a href="mailto:{MAIL}">ethanyen@<wbr>gapp.nthu.edu.tw</a></p>'
-    if zh:
-        return f"""<footer id="contact" class="contact"><div class="wrap">
-  <h2>聯絡我</h2>
-  <p class="lede">有實習、軟體工作或研究機會，或想一起做點什麼，都歡迎寫信給我。</p>
-  {mail}
-  <p class="go"><button class="button" id="copy" type="button" hidden>複製信箱</button> <a class="button" href="/Ethan_Yen_Resume.pdf" download>下載履歷（英文 PDF）</a> <a class="button" href="https://github.com/ethanyen-nthu">GitHub</a></p>
-  <p id="copied" role="status"></p>
-  <p class="fine"><span>顏名宣 Ethan Yen，新竹</span> <span>這個網站沒有使用框架，也不追蹤訪客。<a href="https://github.com/ethanyen-nthu/ethanyen-nthu.github.io">看原始碼</a></span></p>
-</div></footer>"""
-    return f"""<footer id="contact" class="contact"><div class="wrap">
-  <h2>Get in touch</h2>
-  <p class="lede">I’m looking for internships, remote software work and research. Email is the best way to reach me.</p>
-  {mail}
-  <p class="go"><button class="button" id="copy" type="button" hidden>Copy email address</button> <a class="button" href="/Ethan_Yen_Resume.pdf" download>Download résumé (PDF)</a> <a class="button" href="https://github.com/ethanyen-nthu">GitHub</a></p>
-  <p id="copied" role="status"></p>
-  <p class="fine"><span>Ethan Yen 顏名宣, Hsinchu, Taiwan</span> <span>This site uses no framework and doesn’t track you. <a href="https://github.com/ethanyen-nthu/ethanyen-nthu.github.io">See its code</a></span></p>
-</div></footer>"""
+    t = dict(h="寫信給我", p="有實習、軟體工作或研究機會，或想一起做點什麼，都歡迎。", c="複製信箱", r="下載履歷（英文 PDF）", w="顏名宣 Ethan Yen，新竹", s="看這個網站的原始碼") if zh else dict(h="Write to me", p="I’m looking for internships, remote software work and research. I also like hearing from people who want to build something.", c="Copy email address", r="Download résumé (PDF)", w="Ethan Yen 顏名宣, Hsinchu, Taiwan", s="See this site’s code")
+    return f"""<footer id="contact" class="contact dayc pad" data-ground="day">
+  <h2>{t['h']}</h2>
+  <p class="lede">{t['p']}</p>
+  <p class="email"><a href="mailto:{MAIL}">{MAIL}</a></p>
+  <p class="links"><button id="copy" type="button" hidden>{t['c']}</button> <a href="/Ethan_Yen_Resume.pdf" download>{t['r']}</a> <a href="https://github.com/ethanyen-nthu">GitHub</a> <span id="copied" role="status"></span></p>
+  <p class="fine"><span>{t['w']}</span> <a href="https://github.com/ethanyen-nthu/ethanyen-nthu.github.io">{t['s']}</a></p>
+</footer>"""
 
-def links(*l): return '<p class="links">' + " ".join(f'<a href="{u}">{t}</a>' for u, t in l) + "</p>"
-def meta(*m): return '<dl class="meta">' + "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in m) + "</dl>"
-def proj(slug, name, text, facts, ls, one=None, wide=False, first=False, zh=False):
-    about = f'<div><h3>{name}</h3>{text}{links(*ls)}</div>{meta(*facts)}' if wide else f'<h3>{name}</h3>{text}{meta(*facts)}{links(*ls)}'
-    return f'<article id="{slug}" class="proj{" wide" if wide else ""}">{shots(slug, one, first, zh)}<div class="about">{about}</div></article>'
-def small(img, url, name, text, alt, w=1200, h=750): return f'<article><a class="shot" href="{url}" tabindex="-1" aria-hidden="true"><img loading="lazy" src="/img/{img}.avif" width="{w}" height="{h}" alt=""></a><h3><a href="{url}">{name}</a></h3>{text}</article>'
-def row(a, b): return f'<div><dt>{a}</dt><dd>{b}</dd></div>'
-def job(when, h, sub, body): return f'<li><p class="when">{when}</p><div><h3>{h}</h3><p class="muted">{sub}</p>{body}</div></li>'
+LD = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","image":"%s/img/ethan-tall.avif","name":"Ethan Yen","alternateName":["顏名宣","Ming-Hsuan Yen"],"url":"%s/","email":"mailto:%s","jobTitle":"Electrical engineering and computer science student","affiliation":{"@type":"CollegeOrUniversity","name":"National Tsing Hua University"},"alumniOf":{"@type":"HighSchool","name":"Santa Clara High School"},"knowsLanguage":["en","zh-Hant","cs"],"award":["First place, National Taiwan Normal University hackathon 2026"],"sameAs":["https://github.com/ethanyen-nthu"]}</script>' % (SITE, SITE, MAIL)
 
-FACE = '<img class="face" src="/img/ethan-tall.avif" width="1211" height="1514" alt="{}" fetchpriority="high">'
 
-# ---------- English home page
-home = f"""<section class="hero" style="margin-top:0"><div class="wrap">
-  <div>
-    <h1>I’m Ethan Yen. <span>I build apps, maps and websites, from the interface to the code behind it.</span></h1>
-    <p class="intro">I’m a first-year student in electrical engineering and computer science at National Tsing Hua University in Taiwan, and I work remotely as a front-end intern for a company in Prague.</p>
-    <p class="go"><a class="button main" href="#work">See my work</a> <a class="button" href="/Ethan_Yen_Resume.pdf" download>Download résumé (PDF)</a></p>
-  </div>
-  {FACE.format("Ethan Yen in a dark suit, tie and glasses, leaning on a stone balcony at dusk with a town and hills behind him.")}
-  <dl class="facts"><div><dt>Looking for</dt><dd>Internships, remote software work and research</dd></div><div><dt>Studying</dt><dd>EECS at National Tsing Hua University, class of 2030</dd></div><div><dt>Based in</dt><dd>Hsinchu, Taiwan</dd></div><div><dt>Speaks</dt><dd>English, Mandarin and some Czech</dd></div></dl>
+AIR = [(2013, 24.0), (2014, 23.6), (2015, 22.0), (2016, 20.0), (2017, 18.3), (2018, 17.5), (2019, 16.2), (2022, 12.4), (2023, 13.7), (2024, 12.8), (2025, 12.8)]
+def pt(y, v): return f"{(y - 2013) * 100},{500 - v * 18.5:.1f}"
+A, B = [pt(*q) for q in AIR if q[0] < 2020], [pt(*q) for q in AIR if q[0] > 2021]
+CHART = f'''<svg viewBox="0 0 1200 500" preserveAspectRatio="none" aria-hidden="true"><clipPath id="ca"><rect x="-20" y="-20" width="1260" height="560"/></clipPath><g clip-path="url(#ca)"><path class="under" d="M0,500 L{" L".join(A)} L600,500 Z M900,500 L{" L".join(B)} L1200,500 Z"/><path class="ink" d="M{" L".join(A)}"/><path class="ink" d="M{" L".join(B)}"/></g></svg>'''
+
+def song(lines): return "".join("<span>" + (" " if " " in l else "").join(f"<i>{w}</i>" for w in l.split(" " if " " in l else "|")) + "</span>" for l in lines)
+def tell(id_, h, body, ls, fig="", cls=""): return f'<div class="tell pad {cls}"><div class="txt"><h3>{h}</h3>{body}{links(*ls)}</div>{fig}</div>'
+def hung(img, url, name, text): return f'<article><a href="{url}" tabindex="-1" aria-hidden="true"><img loading="lazy" src="/img/{img}.avif" width="1200" height="750" alt=""></a><h3><a href="{url}">{name}</a></h3><p>{text}</p></article>'
+def year(y, *li, w=False): return f'<div class="yr"><p{" class=w" if w else ""}>{y}</p><ul>' + "".join(f'<li><h3>{h}</h3><p class="at">{at}</p>' + (f"<p>{t}</p>" if t else "") + "</li>" for h, at, t in li) + "</ul></div>"
+
+def home(t, zh):
+    name = "<span>顏名宣</span>" if zh else "<span>Ethan</span> <span>Yen</span>"
+    return f"""<section class="dusk" data-ground="day"><div class="hold">
+  <img src="/img/dusk.avif" width="1932" height="2576" alt="{t['photo']}" fetchpriority="high">
+  <h1>{name}</h1>
+  <img src="/img/dusk-front.webp" width="1932" height="2576" alt="" fetchpriority="high">
+  <div class="dim"></div>
+  <div class="say"><p>{t['say']}</p><div><p>{t['who']}</p><p><a class="main" href="mailto:{MAIL}">{t['mail']}</a> <a href="/Ethan_Yen_Resume.pdf" download>{t['cv']}</a></p></div></div>
 </div></section>
 
-<section id="work" aria-labelledby="work-h"><div class="wrap">
-  <h2 id="work-h">Selected work</h2>
-  {proj("lyricbar", "LyricBar", "<p>A free Mac app that shows the lyrics of whatever is playing and lights up each word as it’s sung. It works with Spotify and Apple Music, with YouTube in beta. To time the words it listens to the song on your Mac: 95% land within 0.3 seconds on 16 songs timed by hand, against 55% when guessing from the line times.</p>", [("My part", "My project: design, decisions, testing and releases"), ("Built with", "Swift, AI coding tools"), ("Status", "Released. 100 versions since 2 December 2026")], [("https://ethanyen-nthu.github.io/LyricBar/", "Download LyricBar"), ("/work/lyricbar/", "Read the case study"), (LB, "LyricBar’s code")], wide=True)}
-  {proj("ecoatlas", "Taiwan EcoAtlas", "<p>Taiwan’s public data on air, weather, forests, wildlife, culture and city trees on one map, in English and Chinese. I made it so professors could use it in class. Every layer says where its numbers came from and what they can’t tell you.</p>", [("My part", "My project, from sources to design"), ("Built with", "Next.js, MapLibre, AI coding tools")], [("https://taiwan-ecoatlas.vercel.app", "Open the atlas"), ("/work/ecoatlas/", "Read the case study")])}
-  {proj("greenlights", "Hsinchu green lights", "<p>I couldn’t find Hsinchu’s traffic light timings published anywhere, so I work them out from public bus GPS: when a waiting bus sets off, the light just turned green. On workdays the program hadn’t seen, about nine in ten buses set off within 10 seconds of its prediction. Luck would get 15%.</p>", [("My part", "My project"), ("Built with", "Python, open transport data, AI coding tools"), ("Status", "Experiment, still being checked against real lights")], [("/work/greenlights/", "Read the case study")], one=P["greenlights"]["img"])}
-  {proj("sill", "Sill", "<p>A Mac app that changes how your desktop looks and works: backgrounds, gadgets, folder colors, window snapping and a side panel. Fifteen ready-made looks change everything at once, and one button puts your Mac back.</p>", [("My part", "My project"), ("Built with", "Swift, HTML and CSS, AI coding tools"), ("Status", "Open source. No download yet, so you build it with one command")], [("https://github.com/ethanyen-nthu/sill", "Sill on GitHub")])}
-  {proj("arsenal", "Handy Arsenal", "<p>A browser game where whatever you draw becomes your weapon. It won first place at a 2026 hackathon at National Taiwan Normal University, where three of us built it in 30 hours.</p>", [("My part", "The world: scenery, hero and camera, then the monsters’ looks and the forging scene"), ("Built with", "JavaScript, three.js, AI coding tools")], [("https://arsenal.looptw.com", "Play the game"), ("/work/arsenal/", "Read the case study")], one=P["arsenal"]["img"])}
-</div></section>
+<div id="work">
+<h2 class="vh">{t['work']}</h2>
+<section id="lyricbar" class="nightc" data-ground="night">
+  <div class="scene sing"><div class="hold"><p class="vh">{t['song_vh']}</p><div class="words" aria-hidden="true">{song(t['song'])}</div></div></div>
+  {tell("lyricbar", "LyricBar", t['lb'], t['lb_l'], shots("lyricbar", zh=zh, shape="wide"))}
+</section>
 
-<section aria-labelledby="more-h"><div class="wrap">
-  <h2 id="more-h">More interfaces</h2>
-  <div class="more">
-    {small("walk", "https://taipei-walking-atlas.vercel.app", "Taipei Walking Map", "<p>Pick a train station and see which sights you can reach on foot. In Chinese.</p>", "")}
-    {small("cuemesh", "https://github.com/Harry1667/CueMesh", "CueMesh", "<p>Point at something on a web page, say what you want done, and it splits the job between several AI models. <strong>My part:</strong> the website and the logo. A teammate built the extension and the server.</p>", "")}
-    {small("codeta", "https://codeta.pages.dev", "CodeTA", "<p>Paste your C++ homework and practice the questions a teaching assistant might ask. Your code never leaves your browser.</p>", "")}
-    {small("rush", "https://rush-order-desk-k01.vercel.app", "Rush Order Desk", "<p>Shows which orders slip when an urgent one jumps the queue at a made-up electronics factory. The proposal I built it for reached the second judging round of a 2026 business-AI competition in Taipei. In Chinese.</p>", "")}
-  </div>
-  <h3 class="sub">Experiments and team projects</h3>
-  <dl class="rows tight">
-    {row('<a href="/work/transform3d/">Transform3D</a>', "Turns one flat picture into a 3D model for a game. Open source, built on the AI model Stable Fast 3D.")}
-    {row("Root Race", "An AI-coding contest: print as many digits of a square root as you can in two seconds. My entry printed 41.7 million correct digits on the test machine. C++, written with AI.")}
-    {row("Trading strategy test", "I rebuilt a published crypto strategy from its public trades and tested it. Its settings looked too finely tuned to trust, so it now runs with pretend money only.")}
-    {row("LINE planner bot", "Reads my course email, picks out assignments and deadlines, and answers “what class do I have now?” in chat.")}
-    {row("News stock screener", "Collects daily news on S&amp;P 500 companies and scores each one by sentiment.")}
-    {row('<a href="https://github.com/ethanyen-nthu/notepilot-ai">NotePilot</a>', "A study helper for handwritten notes that can give a hint before it gives an answer.")}
-    {row("FITI startup competition", "Five of us are preparing a medical device idea for this national competition. <strong>My part:</strong> researching optical sensing and what already exists in other countries.")}
-    {row("Etudo", "A tutoring marketplace where students who passed a course help those taking it. <strong>My part:</strong> co-founder. I built the website, and we pitched it to university staff.")}
-  </dl>
-</div></section>
+<section id="greenlights" class="nightc" data-ground="night">
+  <div class="scene city"><div class="hold"><canvas aria-hidden="true"></canvas><img class="still" loading="lazy" src="/img/lights-map.avif" width="1800" height="1125" alt="{t['map_alt']}">
+    <p class="count" aria-hidden="true"><b>0</b><span></span></p>{"".join(f'<p class="cap{" on" if i == 0 else ""}">{c}</p>' for i, c in enumerate(t['city']))}</div></div>
+  {tell("greenlights", t['gl_h'], t['gl'], t['gl_l'], cls="solo")}
+</section>
 
-<section id="experience" aria-labelledby="exp-h"><div class="wrap">
-  <h2 id="exp-h">Experience</h2>
-  <ol class="rows">
-    {job("Mar 2024 to now", "Software engineering intern, M&amp;M Reality Holding", "Prague, remote", "<ul><li>Build and maintain the front end of websites and apps for a real-estate business.</li><li>Help with software and data tasks, including how back-end data is organized and statistical analysis.</li></ul>")}
-    {job("Summer 2025", "Materials analysis intern, MSS Corps", "San Jose, California", "<ul><li>Helped examine semiconductors and other materials with scanning electron microscopes (SEM), focused ion beam (FIB) tools and some TEM work.</li><li>Supported ion beam milling and sample inspection, 40 hours a week for eight weeks.</li></ul>")}
-    {job("Jan to Jun 2024", "Research assistant, NTHU Chemical Engineering", "With Prof. Sinn-Wen Chen, Hsinchu", "<ul><li>Analyzed data for a study of how bismuth, indium and selenium combine (the Bi-In-Se phase diagram).</li></ul>")}
-  </ol>
-  <h3 class="sub" id="education">Education</h3>
-  <ol class="rows">
-    {job("Sep 2026 to Jun 2030 (expected)", "National Tsing Hua University", "B.S. in Electrical Engineering and Computer Science, Hsinchu", "<p>First-year courses: Introduction to Programming (C++), Discrete Mathematics, Calculus I, General Physics B and Physics Laboratory I.</p>")}
-    {job("Graduated Jun 2026", "Santa Clara High School", "California", "<p>GPA 3.91 out of 4.00, 4.34 weighted. AP exams: 5 in Chemistry, Physics 1, Computer Science Principles, World History and Calculus AB, and 4 in Calculus BC.</p>")}
-  </ol>
-  <h3 class="sub">Awards and leadership</h3>
-  <ol class="rows">
-    {job("Dec 2026", "First place, National Taiwan Normal University hackathon", "Team of three", '<p>For <a href="/work/arsenal/">Handy Arsenal</a>, a complete 3D game built in 30 hours.</p>')}
-    {job("Mar 2025", "Gold medal, Enterprise Leadership Conference", "Team Chief Technology Officer, Silicon Valley West", "<p>Built the working website for our six-student company, and helped shape and pitch the business against nine other teams.</p>")}
-    {job("2025", "Oxford Saïd Global Climate Change Challenge", "Team leader", "<p>Put together a four-student team and led our entry.</p>")}
-    {job("Oct 2024 to now", "Junior NATEA", "Co-founder and vice-president, Bay Area", "<p>A community for young Taiwanese engineers. I help run its events, money and communication, and co-hosted the 2025 Kaohsiung Model United Nations.</p>")}
-  </ol>
-</div></section>
+<section id="ecoatlas" class="deepc" data-ground="night">
+  <div class="scene line"><div class="hold"><div class="head"><p class="cap">{t['air']}</p><p class="now" aria-hidden="true"><b>12.8</b><span>2025</span></p></div><div class="chart">{CHART}<p class="gap">{t['gap']}</p></div></div></div>
+  {tell("ecoatlas", t['ea_h'], t['ea'], t['ea_l'], shots("ecoatlas", zh=zh), "flip")}
+</section>
 
-<section aria-labelledby="how-h"><div class="wrap">
-  <h2 id="how-h">How I work</h2>
-  <div class="four">
-    <div><h3>I measure it</h3><p>LyricBar’s 95% comes from 16 songs with every word timed by hand, and the method is public.</p>{links((LB + "/tree/main/scripts/word-model", "How it was measured"))}</div>
-    <div><h3>I test it</h3><p>LyricBar runs more than 700 automated tests on every change, then opens the real app and tries its features.</p>{links((LB + "/tree/main/Tests", "LyricBar’s tests"), (EA + "/tree/main/tests", "The atlas’s tests"))}</div>
-    <div><h3>I say what doesn’t work</h3><p>Two years of Taiwan’s air data didn’t add up, so I left a gap in the chart. My projects list their limits.</p>{links(("https://taiwan-ecoatlas.vercel.app/environment/air-over-time", "The chart with the gap"), (LB + "#honest-status", "LyricBar’s status"))}</div>
-    <div><h3>I say who did what</h3><p>Team projects name my part. I build with AI coding tools, Claude Code and Codex. I decide what to make, test it and keep pushing until it works.</p>{links(("https://github.com/ethanyen-nthu", "My code on GitHub"))}</div>
-  </div>
-  <h3 class="sub">Skills</h3>
-  <dl class="rows tight">
-    {row("Front end", "HTML, CSS, JavaScript, React Native, Next.js, interactive maps, accessibility, bilingual interfaces")}
-    {row("Code", "Python, C++, Swift, Java, MATLAB")}
-    {row("Tools", "GitHub, Visual Studio Code, Xcode, Claude Code, Codex")}
-    {row("Lab", "SEM and FIB, TEM support, Auto Slice &amp; View 5")}
-    {row("Networks", "Wi-Fi access points, VLANs, radio planning, diagnostics, UniFi, NetSpot, Wireshark")}
-    {row("Languages", "English and Mandarin (fluent), Czech (conversational)")}
-  </dl>
-</div></section>
+<section id="sill" class="deepc" data-ground="night">
+  <div class="scene wake" data-ground="night"><div class="hold"><p class="cap">{t['wake']}</p><div class="pics"><img loading="lazy" src="/img/sill-looks.avif" width="1488" height="936" alt="{t['sill_alt']}"><img loading="lazy" src="/img/sill-dusk.avif" width="1488" height="936" alt=""><img loading="lazy" src="/img/sill-dawn.avif" width="1488" height="936" alt=""></div></div></div>
+</section>
+<section class="dayc" data-ground="day">
+  {tell("sill", "Sill", t['sill'], t['sill_l'], shots("sill", zh=zh))}
+</section>
 
-<section id="about" aria-labelledby="about-h"><div class="wrap">
-  <h2 id="about-h">About me</h2>
-  <p class="lede">I’ve been the new kid a lot: Taiwanese, American, British and international school systems, and three high schools on three continents. I got used to starting from zero, asking questions and catching up.</p>
-  <dl class="rows tight" style="margin-top:40px">
-    {row("Taichung, until 2018", "Where I started, in Taiwan.")}
-    {row("Tampa, 2019", "Half a year of American elementary school.")}
-    {row("Prague, 2019 to 2023", "Two international schools, and enough Czech to hold a conversation.")}
-    {row("Hsinchu, 2023 to 2024", "A bilingual school in the science park, and my first research job.")}
-    {row("Santa Clara, 2024 to 2026", "High school diploma, and a summer with electron microscopes.")}
-    {row("Hsinchu, now", "Back in Taiwan at National Tsing Hua University.")}
-  </dl>
-</div></section>"""
-page("", "Ethan Yen 顏名宣: apps, maps and interfaces", "Ethan Yen is a first-year electrical engineering and computer science student in Taiwan who builds apps, maps and websites. Open to internships, remote software work and research.", home, "share", home=True, extra=LD)
+<section id="arsenal" class="dayc" data-ground="day">
+  <div class="scene thirty"><div class="hold"><p class="big">{"".join(f"<span>{x}</span>" for x in t['thirty'])}</p><img loading="lazy" src="/img/arsenal.avif" width="1200" height="750" alt="{t['ha_alt']}"></div></div>
+  {tell("arsenal", t['ha_h'], t['ha'], t['ha_l'], cls="solo")}
+</section>
 
-# ---------- Chinese home page
-zh = f"""<section class="hero" style="margin-top:0"><div class="wrap">
-  <div>
-    <h1>我是顏名宣。<span>我做 App、地圖和網站，從介面到背後的程式。</span></h1>
-    <p class="intro">我是清華大學電機資訊學院學士班的大一學生，也在一家布拉格的公司遠端實習，負責前端。</p>
-    <p class="go"><a class="button main" href="#work">看作品</a> <a class="button" href="/Ethan_Yen_Resume.pdf" download>下載履歷（英文 PDF）</a></p>
-  </div>
-  {FACE.format("顏名宣穿著深色西裝、打領帶、戴眼鏡，傍晚靠在石造陽台邊，身後是小鎮和山。")}
-  <dl class="facts"><div><dt>正在找</dt><dd>實習、遠端軟體工作、研究機會</dd></div><div><dt>就讀</dt><dd>清大電資院學士班，預計 2030 年畢業</dd></div><div><dt>所在地</dt><dd>新竹</dd></div><div><dt>語言</dt><dd>中文、英文，會一些捷克文</dd></div></dl>
-</div></section>
-<section id="work" aria-labelledby="zw"><div class="wrap">
-  <h2 id="zw">精選作品</h2>
-  {proj("lyricbar", "LyricBar", "<p>免費的 Mac App，歌詞會跟著歌聲一個字一個字亮起來。支援 Spotify 和 Apple Music，YouTube 是測試版。它會在你的 Mac 上聽歌來對時間：用 16 首人工標好時間的歌測試，95% 的字誤差在 0.3 秒內，只靠每行歌詞的時間去猜則是 55%。</p>", [("我負責", "個人專案：設計、決定功能、測試和發布"), ("技術", "Swift、AI 程式工具"), ("狀態", "已發布。2026 年 12 月 2 日至今共 100 個版本")], [("https://ethanyen-nthu.github.io/LyricBar/", "下載 LyricBar"), ("/work/lyricbar/", "製作過程（英文）")], wide=True, zh=True)}
-  {proj("ecoatlas", "臺灣環境與文化地圖", "<p>Taiwan EcoAtlas 把臺灣的空氣、天氣、森林、野生動物、文化和臺北樹木的公開資料放在同一張地圖上，中英雙語，希望教授上課時能用。每個圖層都寫明資料來源，以及它不能說明什麼。</p>", [("我負責", "個人專案，從資料到設計"), ("技術", "Next.js、MapLibre、AI 程式工具")], [("https://taiwan-ecoatlas.vercel.app", "打開地圖"), ("/work/ecoatlas/", "製作過程（英文）")], zh=True)}
-  {proj("greenlights", "新竹綠燈預測", "<p>我找不到新竹公開的紅綠燈秒數，所以用公車的公開 GPS 資料來推算：等紅燈的公車一起步，就代表剛變綠燈。用程式沒看過的上班日來測，大約九成的公車在預測時間的 10 秒內起步，亂猜只有 15%。</p>", [("我負責", "個人專案"), ("技術", "Python、交通部 TDX 開放資料、AI 程式工具"), ("狀態", "實驗中，還在和實際路口比對")], [("/work/greenlights/", "製作過程（英文）")], one=("lights-map.avif", 1800, 1125, "用公車位置的小點畫出的新竹道路圖，綠色標記是已經有預測的紅綠燈。"), zh=True)}
-  {proj("sill", "Sill", "<p>讓 Mac 桌面更好看、更順手的 App：桌布、小工具、資料夾顏色、視窗排列和側邊面板。十五種現成外觀一鍵套用，也能一鍵復原。</p>", [("我負責", "個人專案"), ("技術", "Swift、HTML 和 CSS、AI 程式工具"), ("狀態", "開源，目前要自己編譯")], [("https://github.com/ethanyen-nthu/sill", "Sill 的 GitHub")], zh=True)}
-  {proj("arsenal", "隨手神兵", "<p>畫什麼，什麼就變成你的武器。這個瀏覽器遊戲由三個人在 30 小時內做完，拿下 2026 年臺灣師範大學黑客松第一名。</p>", [("我負責", "遊戲世界：場景、主角和鏡頭，後來也做怪物外觀和鍛造的演出"), ("技術", "JavaScript、three.js、AI 程式工具")], [("https://arsenal.looptw.com", "玩玩看"), ("/work/arsenal/", "製作過程（英文）")], one=("arsenal.avif", 1200, 750, "隨手神兵遊戲畫面：紅髮主角扛著大鎚子，站在秋天樹林裡的熔爐旁。"), zh=True)}
-</div></section>
-<section aria-labelledby="zm"><div class="wrap">
-  <h2 id="zm">更多介面</h2>
-  <div class="more">
-    {small("walk", "https://taipei-walking-atlas.vercel.app", "臺北步行圖", "<p>選一個車站，看看走路能到哪些地方。</p>", "")}
-    {small("cuemesh", "https://github.com/Harry1667/CueMesh", "CueMesh", "<p>在網頁上指出想改的地方，它會把工作分給幾個 AI 模型。<strong>我負責：</strong>網站和標誌。擴充功能和伺服器由隊友完成。</p>", "")}
-    {small("codeta", "https://codeta.pages.dev", "CodeTA", "<p>貼上你的 C++ 作業，練習回答助教可能會問的問題。程式碼不會離開你的瀏覽器。</p>", "")}
-    {small("rush", "https://rush-order-desk-k01.vercel.app", "急單處理台", "<p>一家虛構電子廠的示範：插入急單後，哪些訂單會延誤。這個提案在 2026 年 AI 企業創新實戰營進入複選。</p>", "")}
-  </div>
-</div></section>
-<section id="experience" aria-labelledby="ze"><div class="wrap">
-  <h2 id="ze">經歷</h2>
-  <ol class="rows">
-    {job("2024 年 3 月至今", "軟體工程實習生，M&amp;M Reality Holding", "布拉格，遠端", "<p>開發和維護房地產公司的網站與 App 前端，也協助資料整理和統計分析。</p>")}
-    {job("2025 年夏天", "材料分析實習生，汎銓科技 MSS Corps", "美國加州聖荷西", "<p>協助用掃描式電子顯微鏡（SEM）和聚焦離子束（FIB）觀察半導體等材料，也接觸部分 TEM 工作。每週 40 小時，為期八週。</p>")}
-    {job("2024 年 1 月至 6 月", "研究助理，國立清華大學化學工程學系", "指導教授：陳信文", "<p>為鉍、銦、硒（Bi-In-Se）三元相圖的研究分析資料。</p>")}
-  </ol>
-  <h3 class="sub" id="education">學歷</h3>
-  <ol class="rows">
-    {job("2026 年 9 月至今", "國立清華大學", "電機資訊學院學士班", "<p>預計 2030 年 6 月畢業。</p>")}
-    {job("2026 年 6 月畢業", "Santa Clara High School", "美國加州聖塔克拉拉", "<p>GPA 3.91／4.00（加權 4.34）。AP 五科滿分 5 分：化學、物理 1、計算機科學原理、世界史、微積分 AB；微積分 BC 4 分。</p>")}
-  </ol>
-  <h3 class="sub">得獎與社團</h3>
-  <ol class="rows">
-    {job("2026 年 12 月", "臺灣師範大學黑客松第一名", "三人團隊", "<p>30 小時內做出完整的 3D 遊戲「隨手神兵」。</p>")}
-    {job("2025 年 3 月", "Enterprise Leadership Conference 金牌", "團隊技術長", "<p>六人團隊，我做了公司網站，也參與商業構想和簡報，和另外九隊競爭。</p>")}
-    {job("2024 年 10 月至今", "Junior NATEA", "共同創辦人兼副會長", "<p>給年輕臺灣工程師的社群，協助活動、財務和對外溝通。</p>")}
-  </ol>
-</div></section>
-<section id="about" aria-labelledby="zb"><div class="wrap">
-  <h2 id="zb">關於我</h2>
-  <p class="lede">我在台中、美國坦帕和布拉格長大，高中在三個洲讀了三所學校，很習慣從零開始、多問問題、慢慢跟上。</p>
-  <dl class="rows tight" style="margin-top:40px">
-    {row("前端", "HTML、CSS、JavaScript、React Native、Next.js、互動地圖、雙語介面")}
-    {row("程式", "Python、C++、Swift、Java、MATLAB")}
-    {row("實驗室", "SEM、FIB、TEM 協助、Auto Slice &amp; View 5")}
-    {row("AI 工具", "我用 Claude Code 和 Codex 寫程式，也會直接說。要做什麼由我決定，由我測試，一直改到能用為止。")}
-  </dl>
-</div></section>"""
-page("zh/", "顏名宣 Ethan Yen：App、地圖與介面", "顏名宣，國立清華大學電機資訊學院學士班大一學生，做 App、地圖和網站。正在找實習、遠端軟體工作與研究機會。", zh, "share", zh=True, home=True)
+<section class="wall dayc pad" data-ground="day">
+  <h2>{t['more']}</h2>
+  <div class="hang">{"".join(hung(*x) for x in t['hang'])}</div>
+  <div class="also">{"".join(f"<p><b>{a}</b> {b}</p>" for a, b in t['also'])}</div>
+</section>
+</div>
 
-# ---------- Case studies
+<section id="experience" class="years dayc pad" data-ground="day">
+  <h2>{t['exp']}</h2>
+  {"".join(year(*y[:1], *y[1], w=len(y) > 2) for y in t['years'])}
+</section>
+
+<section id="about" class="how dayc pad" data-ground="day">
+  <h2>{t['how_h']}</h2>
+  <p class="lede">{t['how']}</p>
+  <div class="kit">{"".join(f"<p><b>{a}</b> {b}</p>" for a, b in t['kit'])}</div>
+</section>"""
+
+EN = dict(
+ photo="Ethan Yen in a dark suit and glasses, leaning on a stone balcony at sunset with a town and hills behind him.",
+ say="I build apps, maps and websites, and I like finding out why they’re wrong.",
+ who="First-year electrical engineering and computer science student at National Tsing Hua University, Taiwan. Front-end intern for a company in Prague. Looking for internships, remote software work and research.",
+ mail="Email me", cv="Résumé (PDF)", work="Selected work",
+ song_vh="LyricBar listens to the song playing on your Mac and lights up every word the moment it’s sung.",
+ song=["It listens to the song", "playing on your Mac", "and lights up every word", "the moment it’s sung."],
+ lb="<p>A free Mac app for Spotify and Apple Music, with YouTube in beta. Most lyrics only know when a line starts, so the words in between are a guess. LyricBar listens instead. On 16 songs I had timed word by word, guessing got 55% of the words within 0.3 seconds. Listening got 95%.</p><p>It’s my project. I decide what goes in, test it and release it, building with Swift and AI coding tools. It has gone through 100 versions since 2 December 2026.</p>",
+ lb_l=[("https://ethanyen-nthu.github.io/LyricBar/", "Download LyricBar"), ("/work/lyricbar/", "How it hears each word"), (LB, "Code")],
+ map_alt="Map of Hsinchu drawn from bus positions, with green dots at the traffic lights that have a prediction.",
+ city=["Hsinchu’s buses drew this map.", "At 61 of these lights, they also give away when it turns green.", "Take one junction. Each dot is a bus setting off. Each row is a morning.", "Every 130 seconds, they line up. That’s the green light."],
+ gl_h="Hsinchu green lights",
+ gl="<p>I couldn’t find the city’s traffic light timings published anywhere, so I work them out from public bus GPS. On workdays the program hadn’t seen, about nine in ten buses set off within 10 seconds of its prediction. Luck would get 15%.</p><p>On the 25 December holiday that fell to 44%, because the lights seem to follow another schedule. It’s still an experiment, and two of the three lights I checked by camera didn’t match yet.</p>",
+ gl_l=[("/work/greenlights/", "How it works, and what isn’t proven")],
+ air="Taiwan’s air got cleaner. I can’t show you two of the years.", gap="2020 and 2021 didn’t match the ministry’s final numbers, so I left them out.",
+ ea_h="Taiwan EcoAtlas",
+ ea="<p>Taiwan’s public data on air, weather, forests, wildlife, culture and city trees, on one map in English and Chinese. I made it so professors could use it in class.</p><p>Every layer says where its numbers came from and what they can’t tell you. It’s my project, from the sources to the design, built with Next.js, MapLibre and AI coding tools. The line above is yearly average PM2.5, in µg/m³.</p>",
+ ea_l=[("https://taiwan-ecoatlas.vercel.app", "Open the atlas"), ("/work/ecoatlas/", "Why it shows its gaps"), (EA, "Code")],
+ wake="Midnight to morning, in two clicks.", sill_alt="Sill, a Mac app, changing a desktop from a rainy night to a sunrise over mountains.",
+ sill="<p>A Mac app that changes how your desktop looks and works: backgrounds, gadgets, folder colors, window snapping and a side panel. One button puts everything back.</p><p>My newest project, open source, built with Swift, web code and AI coding tools. There’s no download yet, so for now you build it with one command.</p>",
+ sill_l=[("https://github.com/ethanyen-nthu/sill", "Sill on GitHub")],
+ thirty=["30 hours.", "Three people.", "First place."], ha_h="Handy Arsenal", ha_alt="Handy Arsenal, a browser game: a hero with a large hammer beside a glowing brick forge in an autumn forest.",
+ ha="<p>A browser game where whatever you draw becomes your weapon. We made it at a 2026 hackathon at National Taiwan Normal University.</p><p>I built the world: the scenery, the hero and how he moves, the monsters’ looks and the forging scene. One teammate led the team and built the forging and the server. Another built the fighting.</p>",
+ ha_l=[("https://arsenal.looptw.com", "Play the game"), ("/work/arsenal/", "The bug that kept the hero spinning"), (HA, "Code")],
+ more="Other things I’ve made",
+ hang=[("walk", "https://taipei-walking-atlas.vercel.app", "Taipei Walking Map", "Pick a train station and see what you can reach on foot. In Chinese."),
+       ("cuemesh", "https://github.com/Harry1667/CueMesh", "CueMesh", "Point at part of a web page, say what to change, and several AI models share the job. I made the website and the logo. A teammate built the rest."),
+       ("codeta", "https://codeta.pages.dev", "CodeTA", "Paste your C++ homework and practice the questions a teaching assistant might ask. Your code stays in your browser."),
+       ("rush", "https://rush-order-desk-k01.vercel.app", "Rush Order Desk", "Which orders slip when an urgent one jumps the queue? Built for a 2026 business-AI competition in Taipei, where the proposal reached the second round. In Chinese.")],
+ also=[('<a href="/work/transform3d/">Transform3D</a>', "turns one flat picture into a 3D model for a game. Open source."),
+       ("Root Race", "was an AI-coding contest: print as many digits of a square root as you can in two seconds. My entry printed 41.7 million correct ones on the test machine."),
+       ("Trading strategy test.", "I rebuilt someone’s published crypto strategy and tested it. It looked too finely tuned to trust, so it runs with pretend money only."),
+       ("LINE planner bot", "reads my course email and answers “what class do I have now?”"),
+       ('<a href="https://github.com/ethanyen-nthu/notepilot-ai">NotePilot</a>', "gives a hint before it gives an answer, for handwritten notes."),
+       ("News stock screener", "scores S&amp;P 500 companies by the mood of the day’s news."),
+       ("FITI.", "Five of us are preparing a medical device idea for this national startup competition. I research the optical sensing."),
+       ("Etudo", "is a tutoring marketplace I co-founded. I built the website, and we pitched it to university staff.")],
+ exp="Where I’ve been",
+ years=[("Now", [("M&amp;M Reality Holding", "Software engineering intern, Prague (remote), since March 2024", "I build and maintain the front end of websites and apps for a real-estate business, and help with data and back-end tasks."),
+                 ("National Tsing Hua University", "B.S. in Electrical Engineering and Computer Science, Hsinchu, class of 2030", ""),
+                 ("Junior NATEA", "Co-founder and vice-president, since October 2024", "A community for young Taiwanese engineers. I help run events, money and communication.")]),
+        ("2026", [("First place, NTNU hackathon", "December, team of three", ""), ("Santa Clara High School", "Graduated in June, California", "GPA 3.91 out of 4.00, 4.34 weighted. AP exams: 5 in Chemistry, Physics 1, Computer Science Principles, World History and Calculus AB, and 4 in Calculus BC.")]),
+        ("2025", [("MSS Corps", "Materials analysis intern, San Jose, summer", "I helped examine semiconductors with electron microscopes and ion beams (SEM, FIB and some TEM), 40 hours a week for eight weeks."),
+                  ("Gold medal, Enterprise Leadership Conference", "Team Chief Technology Officer, March", "I built our six-student company’s website and helped pitch it against nine other teams."),
+                  ("Oxford Saïd Global Climate Change Challenge", "Team leader", "")]),
+        ("2024", [("NTHU Chemical Engineering", "Research assistant with Prof. Sinn-Wen Chen, January to June", "I analyzed data for a study of how bismuth, indium and selenium combine."), ("Moved to Santa Clara", "My third high school on a third continent", "")]),
+        ("2019", [("Tampa, then Prague", "Until 2023", "Half a year of American elementary school, then two international schools and enough Czech to hold a conversation.")]),
+        ("2018", [("Taichung", "Where I started", "")])],
+ how_h="How I work",
+ how=f"I measure before I claim. LyricBar’s 95% has <a href=\"{LB}/tree/main/scripts/word-model\">a public method</a>, and its <a href=\"{LB}/tree/main/Tests\">700-plus tests</a> run on every change. I say what doesn’t work, <a href=\"{LB}#honest-status\">in writing</a>. I build with AI tools, Claude Code and Codex, and I’m the one who decides what to make, tests it and keeps going until it works.",
+ kit=[("Front end:", "HTML, CSS, JavaScript, React Native, Next.js, interactive maps, accessibility."), ("Code:", "Python, C++, Swift, Java, MATLAB."), ("Lab:", "SEM and FIB, TEM support, Auto Slice &amp; View 5."), ("Networks:", "Wi-Fi, VLANs, radio planning, UniFi, Wireshark."), ("Languages:", "English and Mandarin, fluent. Czech, conversational.")])
+
+ZH = dict(
+ photo="顏名宣穿著深色西裝、戴眼鏡，傍晚靠在石造陽台邊，身後是小鎮和山。",
+ say="我做 App、地圖和網站，也喜歡找出它們哪裡不對。",
+ who="清華大學電機資訊學院學士班大一，也在布拉格一家公司遠端實習，負責前端。正在找實習、遠端軟體工作和研究機會。",
+ mail="寫信給我", cv="履歷（英文 PDF）", work="精選作品",
+ song_vh="LyricBar 會聽 Mac 正在播的歌，每個字一唱出來就亮。",
+ song=["它|會|聽|你|的|Mac", "正|在|播|的|歌，", "每|個|字|一|唱|出|來", "就|亮。"],
+ lb="<p>免費的 Mac App，支援 Spotify 和 Apple Music，YouTube 是測試版。一般歌詞只知道每一行什麼時候開始，中間的字只能用猜的，LyricBar 則是直接聽歌。用 16 首標好每個字時間的歌來測，用猜的有 55% 的字誤差在 0.3 秒內，用聽的有 95%。</p><p>這是我的個人專案：決定功能、測試和發布都由我負責，用 Swift 和 AI 程式工具開發。2026 年 12 月 2 日到現在已經有 100 個版本。</p>",
+ lb_l=[("https://ethanyen-nthu.github.io/LyricBar/", "下載 LyricBar"), ("/work/lyricbar/", "它怎麼聽出每個字（英文）")],
+ map_alt="用公車位置畫出的新竹地圖，綠點是已經有預測的紅綠燈。",
+ city=["這張地圖，是新竹的公車畫出來的。", "其中 61 個路口，公車還透露了什麼時候變綠燈。", "看其中一個路口：每個點是一班公車起步，每一排是一個早上。", "以 130 秒為一圈，它們就對齊了。那就是綠燈。"],
+ gl_h="新竹綠燈預測",
+ gl="<p>我找不到新竹公開的紅綠燈秒數，所以用公車的公開 GPS 資料來推算。用程式沒看過的上班日來測，大約九成的公車在預測時間的 10 秒內起步，亂猜只有 15%。</p><p>12 月 25 日放假那天只剩 44%，看來紅綠燈在假日用的是另一套時間。這還是實驗，用攝影機比對的三個路口，有兩個還對不上。</p>",
+ gl_l=[("/work/greenlights/", "原理，和還沒證實的部分（英文）")],
+ air="臺灣的空氣變乾淨了，但有兩年我沒辦法給你看。", gap="2020 和 2021 年的數字和環境部最後公布的對不起來，所以我留白。",
+ ea_h="臺灣環境與文化地圖",
+ ea="<p>Taiwan EcoAtlas 把空氣、天氣、森林、野生動物、文化和臺北樹木的公開資料放在同一張中英雙語地圖上，希望教授上課時能用。</p><p>每個圖層都寫明資料從哪裡來、不能說明什麼。從資料到設計都是我的個人專案，用 Next.js、MapLibre 和 AI 程式工具開發。上面的線是 PM2.5 年平均，單位是 µg/m³。</p>",
+ ea_l=[("https://taiwan-ecoatlas.vercel.app", "打開地圖"), ("/work/ecoatlas/", "為什麼要留白（英文）")],
+ wake="從半夜到早晨，只要點兩下。", sill_alt="Mac App Sill 把桌面從下雨的夜晚換成山上的日出。",
+ sill="<p>讓 Mac 桌面更好看、更順手的 App：桌布、小工具、資料夾顏色、視窗排列和側邊面板，也能一鍵復原。</p><p>這是我最新的專案，開源，用 Swift、網頁技術和 AI 程式工具開發。目前要自己編譯。</p>",
+ sill_l=[("https://github.com/ethanyen-nthu/sill", "Sill 的 GitHub")],
+ thirty=["30 小時。", "三個人。", "第一名。"], ha_h="隨手神兵", ha_alt="隨手神兵遊戲畫面：主角扛著大鎚子，站在秋天樹林裡的熔爐旁。",
+ ha="<p>畫什麼，什麼就變成你的武器。這是我們在 2026 年臺灣師範大學黑客松做的瀏覽器遊戲。</p><p>我負責遊戲世界：場景、主角和他的動作、怪物外觀，還有鍛造的演出。一位隊友帶隊，並負責鍛造和伺服器，另一位負責戰鬥。</p>",
+ ha_l=[("https://arsenal.looptw.com", "玩玩看"), ("/work/arsenal/", "主角轉個不停的 bug（英文）")],
+ more="我還做過這些",
+ hang=[("walk", "https://taipei-walking-atlas.vercel.app", "臺北步行圖", "選一個車站，看看走路能到哪些地方。"),
+       ("cuemesh", "https://github.com/Harry1667/CueMesh", "CueMesh", "在網頁上指出想改的地方，幾個 AI 模型一起分工。我負責網站和標誌，其他由隊友完成。"),
+       ("codeta", "https://codeta.pages.dev", "CodeTA", "貼上你的 C++ 作業，練習回答助教可能會問的問題。程式碼不會離開你的瀏覽器。"),
+       ("rush", "https://rush-order-desk-k01.vercel.app", "急單處理台", "插入急單後，哪些訂單會延誤？為 2026 年 AI 企業創新實戰營製作，提案進入複選。")],
+ also=[('<a href="/work/transform3d/">Transform3D</a>', "把一張平面圖變成遊戲用的 3D 模型，開源。"), ("Root Race", "是一個 AI 寫程式比賽：兩秒內印出最多位數的平方根。我的作品在測試機上印出 4,170 萬位，全部正確。"),
+       ("LINE 課程機器人", "會讀我的課程信件，回答「我現在有什麼課？」"), ("FITI 創新創業激勵計畫", "五人團隊，正在準備醫療器材的構想，我負責研究光學感測。")],
+ exp="我走過的路",
+ years=[("現在", [("M&amp;M Reality Holding", "軟體工程實習生，布拉格（遠端），2024 年 3 月至今", "開發和維護房地產公司的網站與 App 前端，也協助資料和後端工作。"), ("國立清華大學", "電機資訊學院學士班，預計 2030 年畢業", ""), ("Junior NATEA", "共同創辦人兼副會長，2024 年 10 月至今", "給年輕臺灣工程師的社群，協助活動、財務和對外溝通。")], 1),
+        ("2026", [("臺灣師範大學黑客松第一名", "12 月，三人團隊", ""), ("Santa Clara High School", "6 月畢業，美國加州", "GPA 3.91／4.00（加權 4.34）。AP 五科滿分 5 分：化學、物理 1、計算機科學原理、世界史、微積分 AB；微積分 BC 4 分。")]),
+        ("2025", [("汎銓科技 MSS Corps", "材料分析實習生，美國聖荷西，夏天", "協助用電子顯微鏡和離子束（SEM、FIB 和部分 TEM）觀察半導體，每週 40 小時，為期八週。"), ("Enterprise Leadership Conference 金牌", "團隊技術長，3 月", "我做了六人公司的網站，也一起簡報，和另外九隊競爭。")]),
+        ("2024", [("清華大學化學工程學系", "研究助理，指導教授陳信文，1 月至 6 月", "為鉍、銦、硒三元相圖的研究分析資料。"), ("搬到聖塔克拉拉", "第三個洲的第三所高中", "")]),
+        ("2019", [("坦帕，然後布拉格", "到 2023 年", "在美國讀了半年小學，之後在布拉格讀了兩所國際學校，學會用捷克文聊天。")]),
+        ("2018", [("台中", "出發的地方", "")])],
+ how_h="我怎麼做事",
+ how=f"先量，再說。LyricBar 的 95% 有<a href=\"{LB}/tree/main/scripts/word-model\">公開的測量方法</a>，每次修改都會跑 <a href=\"{LB}/tree/main/Tests\">700 多個測試</a>。哪裡還不行，我會<a href=\"{LB}#honest-status\">寫清楚</a>。我用 Claude Code 和 Codex 這些 AI 工具寫程式，但要做什麼由我決定，由我測試，一直改到能用為止。",
+ kit=[("前端：", "HTML、CSS、JavaScript、React Native、Next.js、互動地圖。"), ("程式：", "Python、C++、Swift、Java、MATLAB。"), ("實驗室：", "SEM、FIB、TEM 協助、Auto Slice &amp; View 5。"), ("語言：", "中文、英文流利，捷克文可以聊天。")])
+
+page("", "Ethan Yen 顏名宣: apps, maps and interfaces", "Ethan Yen is a first-year electrical engineering and computer science student in Taiwan who builds apps, maps and websites. Open to internships, remote software work and research.", home(EN, False), "share", home=True, extra=LD)
+page("zh/", "顏名宣 Ethan Yen：App、地圖與介面", "顏名宣，國立清華大學電機資訊學院學士班大一學生，做 App、地圖和網站。正在找實習、遠端軟體工作與研究機會。", home(ZH, True), "share", zh=True, home=True)
+
 for slug, p in P.items():
     nx = P[p["next"]]
-    go = " ".join(f'<a class="button{" main" if i == 0 else ""}" href="{u}">{t}</a>' for i, (u, t) in enumerate(p["links"]))
     facts = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in p["facts"])
-    body = f"""<div class="top"><div class="wrap">
+    page(f"work/{slug}/", p["title"] + " | Ethan Yen", p["desc"], f"""<section class="top nightc pad" data-ground="night">
   <h1>{p['name']}</h1>
   <p class="lede">{p['lead']}</p>
-  {f'<p class="go">{go}</p>' if go else ''}
-  <div class="{'wide' if slug == 'lyricbar' else 'tri' if slug == 'transform3d' else ''}">{shots(slug, p['img'], first=True)}</div>
+  {links(*p['links']) if p['links'] else ''}
+  {shots(slug, p['img'], first=True, shape={"lyricbar": "wide", "transform3d": "tri"}.get(slug, ""))}
   <dl class="facts">{facts}</dl>
-</div></div>
-<section><div class="wrap">{p['a']}</div></section>
-<section class="moment"><div class="wrap"><div>{p['moment']}</div></div></section>
-<section><div class="wrap">{p['b']}</div></section>
-<div class="next"><div class="wrap"><a href="/work/{p['next']}/"><span>Next project</span> <strong>{nx['name']}</strong></a></div></div>"""
-    page(f"work/{slug}/", p["title"] + " | Ethan Yen", p["desc"], body, "share-" + slug, cls="case")
+</section>
+<section class="body dayc pad" data-ground="day">{p['a']}</section>
+<section class="moment nightc pad" data-ground="night">{p['moment']}</section>
+<section class="body dayc pad" data-ground="day">{p['b']}</section>
+<a class="next deepc pad" data-ground="night" href="/work/{p['next']}/">Next <strong>{nx['name']}</strong></a>""", "share-" + slug, cls="case")
 
-page("404.html", "Page not found | Ethan Yen", "This page doesn’t exist.", '<div class="lost"><div class="wrap"><h1>There’s nothing here.</h1><p class="lede">This page doesn’t exist, or it moved.</p><p class="go"><a class="button main" href="/">Go to the home page</a></p></div></div>', "share", index=False)
+page("404.html", "Page not found | Ethan Yen", "This page doesn’t exist.", '<section class="lost nightc pad" data-ground="night"><h1>Wrong turn.</h1><p class="lede" style="margin-top:20px">This page doesn’t exist, or it moved.</p><p class="links" style="margin-top:20px"><a href="/">Go to the home page</a></p></section>', "share", cls="case", index=False)

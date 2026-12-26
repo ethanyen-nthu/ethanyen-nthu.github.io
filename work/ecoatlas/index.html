@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Taiwan EcoAtlas: a map that shows its gaps | Ethan Yen</title>
 <meta name="description" content="How Taiwan EcoAtlas handles missing numbers, protects wildlife locations and checks its data.">
-<meta name="theme-color" content="#f9fbfb" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0e1518" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0a1220">
 <link rel="canonical" href="https://ethanyen-nthu.github.io/work/ecoatlas/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Taiwan EcoAtlas: a map that shows its gaps | Ethan Yen">
@@ -16,40 +15,34 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/img/touch.png">
-<link rel="preload" href="/familjen.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=10">
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preload" href="/mona.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=15">
 </head>
 <body class="case">
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar"><div class="wrap">
-  <a class="name" href="/">Ethan Yen</a>
-  <nav aria-label="Main"><a href="/#work">Work</a><a href="/#experience">Experience</a><a href="/#about">About</a><a href="/#contact">Contact</a></nav>
-  <div class="tools"><a href="/zh/" lang="zh-Hant" hreflang="zh-Hant">中文</a><button class="theme" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg></button></div>
-</div></header>
+<header class="bar"><a class="name" href="/">Ethan Yen</a><a href="/#work">Work</a> <a href="/#experience">Experience</a> <a href="/#contact">Contact</a> <a href="/zh/" lang="zh-Hant" hreflang="zh-Hant">中文</a></header>
 <main id="main">
-<div class="top"><div class="wrap">
+<section class="top nightc pad" data-ground="night">
   <h1>Taiwan EcoAtlas</h1>
   <p class="lede">Taiwan’s public environmental data on one map, in English and Chinese, with the limits written beside it.</p>
-  <p class="go"><a class="button main" href="https://taiwan-ecoatlas.vercel.app">Open the atlas</a> <a class="button" href="https://github.com/ethanyen-nthu/taiwan-ecoatlas">Read the code</a></p>
-  <div class=""><figure class="shots"><div class="stage" style="view-transition-name:shot-ecoatlas"><img src="/img/atlas-home.avif" width="1800" height="1125" alt="Taiwan EcoAtlas home page: the headline “What the open data says about Taiwan’s environment, and what it leaves out” beside a map of Taiwan." class="on" fetchpriority="high"><img src="/img/atlas-map.avif" width="1800" height="1125" alt="The atlas’s map explorer, with layers on the left and colored station markers across Taiwan." loading="lazy"><img src="/img/atlas-air.avif" width="1800" height="1125" alt="Chart of Taiwan’s average PM2.5 falling from 24.0 in 2013 to 12.8 in 2025, with 2020 and 2021 left blank." loading="lazy"><img src="/img/atlas-wildlife.avif" width="1800" height="1125" alt="The atlas’s wildlife page, which explains what the data shows and what it cannot tell you." loading="lazy"></div><div class="tabs" role="tablist" aria-label="Screens" hidden><button type="button" role="tab" aria-selected="true">Home</button><button type="button" role="tab" aria-selected="false">Map</button><button type="button" role="tab" aria-selected="false">Air trend</button><button type="button" role="tab" aria-selected="false">Wildlife</button></div></figure></div>
+  <p class="links"><a href="https://taiwan-ecoatlas.vercel.app">Open the atlas</a> <a href="https://github.com/ethanyen-nthu/taiwan-ecoatlas">Read the code</a></p>
+  <figure class="shots"><div class="stage "><img src="/img/atlas-home.avif" width="1800" height="1125" alt="Taiwan EcoAtlas home page: the headline “What the open data says about Taiwan’s environment, and what it leaves out” beside a map of Taiwan." class="on" fetchpriority="high"><img src="/img/atlas-map.avif" width="1800" height="1125" alt="The atlas’s map explorer, with layers on the left and colored station markers across Taiwan." loading="lazy"><img src="/img/atlas-air.avif" width="1800" height="1125" alt="Chart of Taiwan’s average PM2.5 falling from 24.0 in 2013 to 12.8 in 2025, with 2020 and 2021 left blank." loading="lazy"><img src="/img/atlas-wildlife.avif" width="1800" height="1125" alt="The atlas’s wildlife page, which explains what the data shows and what it cannot tell you." loading="lazy"></div><div class="tabs" role="tablist" aria-label="Screens" hidden><button type="button" role="tab" aria-selected="true">Home</button><button type="button" role="tab" aria-selected="false">Map</button><button type="button" role="tab" aria-selected="false">Air trend</button><button type="button" role="tab" aria-selected="false">Wildlife</button></div></figure>
   <dl class="facts"><div><dt>When</dt><dd>November 2026</dd></div><div><dt>My part</dt><dd>It’s my project, from the sources to the design.</dd></div><div><dt>Built with</dt><dd>Next.js, MapLibre, public data and AI coding tools</dd></div><div><dt>Languages</dt><dd>English and Traditional Chinese</dd></div></dl>
-</div></div>
-<section><div class="wrap"><section class="part"><h2>The problem</h2><div><p>Taiwan publishes a lot of environmental data, but each agency does it its own way, with its own dates, units and holes. A map can make all of that look equally certain. I wanted this one to say what each number can’t tell you.</p></div></section></div></section>
-<section class="moment"><div class="wrap"><div><h2>I left a hole in the chart</h2>
+</section>
+<section class="body dayc pad" data-ground="day"><div class="part"><h2>The problem</h2><div><p>Taiwan publishes a lot of environmental data, but each agency does it its own way, with its own dates, units and holes. A map can make all of that look equally certain. I wanted this one to say what each number can’t tell you.</p></div></div></section>
+<section class="moment nightc pad" data-ground="night"><h2>I left a hole in the chart</h2>
 <img loading="lazy" src="/img/atlas-gap.avif" width="1500" height="893" alt="Line chart of Taiwan’s average fine-particle pollution falling from 24.0 in 2013 to 12.8 in 2025. 2020 and 2021 are shaded and marked “not plotted”.">
-<p class="muted">The ministry’s early figures for 2020 and 2021 don’t match its final series. A line straight through would have looked nicer. The page leaves the gap and says why. <a href="https://taiwan-ecoatlas.vercel.app/environment/air-over-time">Open this page</a></p></div></div></section>
-<section><div class="wrap"><section class="part"><h2>Keeping animals safe</h2><div><p>The wildlife section uses a public record of animals found on roads. Exact spots could help someone find a rare animal, so protected and at-risk species are left out, and every remaining point is moved to the center of a 10 km square.</p><p>Of 46,416 records in the archive, the map shows the 10,841 that have passed those checks so far.</p><p><a href="https://github.com/ethanyen-nthu/taiwan-ecoatlas/blob/main/WILDLIFE_DATA.md">Read the rules I used</a></p></div></section><section class="part"><h2>How I know it still works</h2><div><p>Tests run on every change: the numbers, the pages and the map itself in a real browser. The November release also passed 23 checks on the live site.</p><p><a href="https://github.com/ethanyen-nthu/taiwan-ecoatlas/tree/main/tests">See the tests</a></p></div></section><section class="part"><h2>What isn’t good yet</h2><div><ul><li>Land cover is mapped for 19 of Taiwan’s 22 counties.</li><li>The tree counts are for Taipei’s parks and riversides only.</li><li>Temperatures since 1950 come from a computer model of past weather, not from thermometers.</li><li>Live air and weather readings aren’t kept, so you can’t look back through them.</li></ul><p><a href="https://github.com/ethanyen-nthu/taiwan-ecoatlas/blob/main/DATA_QUALITY.md">All the known limits</a></p></div></section></div></section>
-<div class="next"><div class="wrap"><a href="/work/greenlights/"><span>Next project</span> <strong>Hsinchu green lights</strong></a></div></div>
+<p class="muted">The ministry’s early figures for 2020 and 2021 don’t match its final series. A line straight through would have looked nicer. The page leaves the gap and says why. <a href="https://taiwan-ecoatlas.vercel.app/environment/air-over-time">Open this page</a></p></section>
+<section class="body dayc pad" data-ground="day"><div class="part"><h2>Keeping animals safe</h2><div><p>The wildlife section uses a public record of animals found on roads. Exact spots could help someone find a rare animal, so protected and at-risk species are left out, and every remaining point is moved to the center of a 10 km square.</p><p>Of 46,416 records in the archive, the map shows the 10,841 that have passed those checks so far.</p><p><a href="https://github.com/ethanyen-nthu/taiwan-ecoatlas/blob/main/WILDLIFE_DATA.md">Read the rules I used</a></p></div></div><div class="part"><h2>How I know it still works</h2><div><p>Tests run on every change: the numbers, the pages and the map itself in a real browser. The November release also passed 23 checks on the live site.</p><p><a href="https://github.com/ethanyen-nthu/taiwan-ecoatlas/tree/main/tests">See the tests</a></p></div></div><div class="part"><h2>What isn’t good yet</h2><div><ul><li>Land cover is mapped for 19 of Taiwan’s 22 counties.</li><li>The tree counts are for Taipei’s parks and riversides only.</li><li>Temperatures since 1950 come from a computer model of past weather, not from thermometers.</li><li>Live air and weather readings aren’t kept, so you can’t look back through them.</li></ul><p><a href="https://github.com/ethanyen-nthu/taiwan-ecoatlas/blob/main/DATA_QUALITY.md">All the known limits</a></p></div></div></section>
+<a class="next deepc pad" data-ground="night" href="/work/greenlights/">Next <strong>Hsinchu green lights</strong></a>
 </main>
-<footer id="contact" class="contact"><div class="wrap">
-  <h2>Get in touch</h2>
-  <p class="lede">I’m looking for internships, remote software work and research. Email is the best way to reach me.</p>
-  <p class="email"><a href="mailto:ethanyen@gapp.nthu.edu.tw">ethanyen@<wbr>gapp.nthu.edu.tw</a></p>
-  <p class="go"><button class="button" id="copy" type="button" hidden>Copy email address</button> <a class="button" href="/Ethan_Yen_Resume.pdf" download>Download résumé (PDF)</a> <a class="button" href="https://github.com/ethanyen-nthu">GitHub</a></p>
-  <p id="copied" role="status"></p>
-  <p class="fine"><span>Ethan Yen 顏名宣, Hsinchu, Taiwan</span> <span>This site uses no framework and doesn’t track you. <a href="https://github.com/ethanyen-nthu/ethanyen-nthu.github.io">See its code</a></span></p>
-</div></footer>
-<script src="/site.js?v=10" defer></script>
+<footer id="contact" class="contact dayc pad" data-ground="day">
+  <h2>Write to me</h2>
+  <p class="lede">I’m looking for internships, remote software work and research. I also like hearing from people who want to build something.</p>
+  <p class="email"><a href="mailto:ethanyen@gapp.nthu.edu.tw">ethanyen@gapp.nthu.edu.tw</a></p>
+  <p class="links"><button id="copy" type="button" hidden>Copy email address</button> <a href="/Ethan_Yen_Resume.pdf" download>Download résumé (PDF)</a> <a href="https://github.com/ethanyen-nthu">GitHub</a> <span id="copied" role="status"></span></p>
+  <p class="fine"><span>Ethan Yen 顏名宣, Hsinchu, Taiwan</span> <a href="https://github.com/ethanyen-nthu/ethanyen-nthu.github.io">See this site’s code</a></p>
+</footer>
+<script src="/site.js?v=15" defer></script>
 </body>
 </html>
